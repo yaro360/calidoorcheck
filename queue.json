@@ -252,18 +252,6 @@
   "title": "Tune-up cost + $97 trap"
  },
  {
-  "id": "guide:garage-door-cable-repair-cost",
-  "type": "guide",
-  "slug": "garage-door-cable-repair-cost",
-  "title": "Cable repair cost"
- },
- {
-  "id": "guide:garage-door-opener-replacement-cost",
-  "type": "guide",
-  "slug": "garage-door-opener-replacement-cost",
-  "title": "Opener replacement cost"
- },
- {
   "id": "guide:written-estimate-checklist",
   "type": "guide",
   "slug": "written-estimate-checklist",
@@ -296,13 +284,6 @@
   "slug": "garage-door-panel-replacement-cost",
   "title": "Panel replacement cost",
   "needs_content_hint": "This Old House lists $440-$725"
- },
- {
-  "id": "guide:new-garage-door-cost-los-angeles",
-  "type": "guide",
-  "slug": "new-garage-door-cost-los-angeles",
-  "title": "New garage door cost (LA)",
-  "needs_content_hint": "need sourced ranges; TOH lists $970-$1,580 national"
  },
  {
   "id": "guide:garage-door-sensor-not-working",

@@ -162,6 +162,22 @@ def find_licensed_html():
         '<a href="/garage-door-repair/">all cities</a>.</p>'
     )
 
+COST_GUIDES = [
+    ("/garage-door-spring-replacement-cost/", "Spring replacement cost"),
+    ("/garage-door-opener-replacement-cost/", "Opener installation and replacement cost"),
+    ("/garage-door-cable-repair-cost/", "Cable repair cost"),
+    ("/new-garage-door-installation-cost/", "New garage door installation cost"),
+]
+
+def cost_guides_html(heading="What these jobs typically cost"):
+    """Contextual links to sourced cost guides, used on city, county, and related pages."""
+    items = "".join(f'<li><a href="{href}">{E(label)}</a></li>' for href, label in COST_GUIDES)
+    return (
+        f"<h2>{E(heading)}</h2>"
+        "<p>Published price ranges, with sources cited on each page. These are not quotes and not a guarantee of what you will be charged in Southern California.</p>"
+        f"<ul>{items}</ul>"
+    )
+
 def icon_head():
     """Favicon, manifest, theme color, and social image tags. Shared by page() and 404."""
     og = BASE + "/assets/og-image.png"
@@ -334,7 +350,7 @@ def build_city(c, city):
 <p class="lede">{n} {'company holds' if n == 1 else 'companies hold'} an active CSLB D-28 license with a business address in {E(city)} ({E(c)} County). Verify before you call.</p>
 {CAVEAT}{FEATURED}
 <h2>{E(city)} D-28 license holders</h2>{''.join(company_card(r) for r in rows)}
-<h2>Before you call</h2><ul><li><a href="/how-to-check-a-garage-door-contractor-license/">How to check a license in 60 seconds</a></li><li><a href="/garage-door-spring-replacement-cost/">Fair price for spring replacement</a></li><li><a href="/garage-door-repair-scams/">How the garage door scam works</a></li></ul>
+<h2>Before you call</h2><ul><li><a href="/how-to-check-a-garage-door-contractor-license/">How to check a license in 60 seconds</a></li><li><a href="/garage-door-spring-replacement-cost/">Spring replacement cost</a></li><li><a href="/garage-door-opener-replacement-cost/">Opener installation and replacement cost</a></li><li><a href="/garage-door-cable-repair-cost/">Cable repair cost</a></li><li><a href="/new-garage-door-installation-cost/">New garage door installation cost</a></li><li><a href="/garage-door-repair-scams/">How the garage door scam works</a></li></ul>
 {render_faq(faqs)}
 {lead_form(city)}
 {('<h2>Nearby in ' + E(c) + ' County</h2><ul class="grid">' + ''.join(f'<li><a href="{city_path(c,x)}">{E(x)}</a> ({len(by_county[c][x])})</li>' for x in others) + '</ul>') if others else ''}"""
@@ -356,7 +372,7 @@ def build_county(c):
     if rest: body += "<h2>Cities without their own page yet</h2>"
     for x in order:
         if x in rest: body += f'<h3 id="{slug(x)}">{E(x)}</h3>' + "".join(company_card(r) for r in cities[x])
-    body += lead_form()
+    body += cost_guides_html() + lead_form()
     page(path, f"Licensed Garage Door Repair in {c} County, CA ({n} CSLB-licensed) | {BRAND}",
          f"All {n} garage door contractors with an active California D-28 license in {c} County, by city, from CSLB public data ({FETCHED}).",
          body, [{"@context": "https://schema.org", "@type": "ItemList", "name": f"Cities with CSLB D-28 licensed garage door contractors in {c} County",
@@ -581,7 +597,7 @@ def build():
 <p><strong>{n_core}</strong> active D-28 license holders in Los Angeles County and <strong>{n_all}</strong> across six SoCal counties, from CSLB public data downloaded {FETCHED}.</p>
 {data_updated_html(FETCHED)}
 <div class="note">ABC7 reported in Sept 2026 that a $97 garage door tune-up ad turned into a ~$4,000 bill for a Woodland Hills homeowner. <a href="/garage-door-repair-scams/">See how the scam works</a>.</div>
-<h2>Three checks before you call</h2><ol><li><strong>Ask for the license number</strong> — California requires it on every contractor ad. <a href="/how-to-check-a-garage-door-contractor-license/">Check it in 60 seconds.</a></li><li><strong>Know the fair range</strong> — <a href="/garage-door-spring-replacement-cost/">spring replacement</a> is typically a few hundred dollars per published sources.</li><li><strong>Get it in writing</strong> before work starts.</li></ol>
+<h2>Three checks before you call</h2><ol><li><strong>Ask for the license number</strong> — California requires it on every contractor ad. <a href="/how-to-check-a-garage-door-contractor-license/">Check it in 60 seconds.</a></li><li><strong>Know the fair range</strong> — published sources put <a href="/garage-door-spring-replacement-cost/">spring replacement</a> in the low hundreds of dollars for most jobs. See also <a href="/garage-door-opener-replacement-cost/">opener installation</a>, <a href="/garage-door-cable-repair-cost/">cable repair</a>, and <a href="/new-garage-door-installation-cost/">new garage door</a> costs.</li><li><strong>Get it in writing</strong> before work starts.</li></ol>
 <h2>Popular Los Angeles County cities</h2><ul class="grid">{''.join(f'<li><a href="{city_path(CFG["core_county"],x)}">{E(x)}</a> ({len(core[x])})</li>' for x in top)}</ul>
 <p><a href="/garage-door-repair/">All cities →</a></p>
 {FEATURED}<h2>Guides</h2><ul>{guides_html}</ul>{lead_form()}
