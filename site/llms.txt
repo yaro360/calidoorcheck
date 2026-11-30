@@ -1,6 +1,6 @@
 # CaliDoorCheck
 
-> Verify before you call. A directory of CSLB D-28 licensed garage door contractors in Southern California, built from California Contractors State License Board public data (last downloaded 2026-11-22). 1608 active Clear licenses across Los Angeles, Orange, Ventura, Riverside, San Bernardino, San Diego counties.
+> Verify before you call. A directory of CSLB D-28 licensed garage door contractors in Southern California, built from California Contractors State License Board public data (last downloaded 2026-11-29). 1607 active Clear licenses across Los Angeles, Orange, Ventura, Riverside, San Bernardino, San Diego counties.
 
 CaliDoorCheck does not invent prices, reviews, ratings, or license status. Company listings come from CSLB's List by Classification and County for C-61/D-28. Price and scam guides cite published sources. Licenses change daily; confirm on CSLB Instant License Check: https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx
 
@@ -14,8 +14,8 @@ About and methodology: https://calidoorcheck.com/about/
 - [Home](https://calidoorcheck.com/): Search licensed garage door companies by city or ZIP.
 - [All cities](https://calidoorcheck.com/garage-door-repair/): Directory index for Southern California.
 - [About](https://calidoorcheck.com/about/): Data source, methodology, and what we don't do.
-- [Los Angeles County](https://calidoorcheck.com/garage-door-repair/los-angeles-county/): 570 active D-28 license holders, by city.
-- [Orange County](https://calidoorcheck.com/garage-door-repair/orange-county/): 291 active D-28 license holders, by city.
+- [Los Angeles County](https://calidoorcheck.com/garage-door-repair/los-angeles-county/): 571 active D-28 license holders, by city.
+- [Orange County](https://calidoorcheck.com/garage-door-repair/orange-county/): 290 active D-28 license holders, by city.
 - [San Diego County](https://calidoorcheck.com/garage-door-repair/san-diego-county/): 259 active D-28 license holders, by city.
 
 ## Guides
