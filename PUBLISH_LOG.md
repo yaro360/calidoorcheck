@@ -15,3 +15,4 @@
 | 2026-11-26 22:23 PST | `city:san-diego:vista` | Vista (San Diego County) | `/garage-door-repair/san-diego-county/vista/` | 119 |
 | 2026-11-27 22:30 PST | `city:san-diego:el-cajon` | El Cajon (San Diego County) | `/garage-door-repair/san-diego-county/el-cajon/` | 120 |
 | 2026-11-28 22:29 PST | `city:san-diego:oceanside` | Oceanside (San Diego County) | `/garage-door-repair/san-diego-county/oceanside/` | 121 |
+| 2026-11-29 22:24 PST | `city:san-diego:spring-valley` | Spring Valley (San Diego County) | `/garage-door-repair/san-diego-county/spring-valley/` | 125 |

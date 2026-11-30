@@ -50,5 +50,9 @@
  {
   "id": "city:san-diego:oceanside",
   "published_at": "2026-11-28T22:29:30-08:00"
+ },
+ {
+  "id": "city:san-diego:spring-valley",
+  "published_at": "2026-11-29T22:24:47-08:00"
  }
 ]
