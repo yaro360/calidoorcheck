@@ -17,3 +17,4 @@
 | 2026-11-28 22:29 PST | `city:san-diego:oceanside` | Oceanside (San Diego County) | `/garage-door-repair/san-diego-county/oceanside/` | 121 |
 | 2026-11-29 22:24 PST | `city:san-diego:spring-valley` | Spring Valley (San Diego County) | `/garage-door-repair/san-diego-county/spring-valley/` | 125 |
 | 2026-11-30 22:23 PST | `county:riverside` | Riverside County hub | `/garage-door-repair/riverside-county/` | 126 |
+| 2026-12-01 22:28 PST | `city:riverside:riverside` | Riverside (Riverside County) | `/garage-door-repair/riverside-county/riverside/` | 127 |
