@@ -20,3 +20,4 @@
 | 2026-12-01 22:28 PST | `city:riverside:riverside` | Riverside (Riverside County) | `/garage-door-repair/riverside-county/riverside/` | 127 |
 | 2026-12-02 22:31 PST | `city:riverside:corona` | Corona (Riverside County) | `/garage-door-repair/riverside-county/corona/` | 128 |
 | 2026-12-03 22:28 PST | `city:riverside:murrieta` | Murrieta (Riverside County) | `/garage-door-repair/riverside-county/murrieta/` | 129 |
+| 2026-12-04 22:22 PST | `city:riverside:moreno-valley` | Moreno Valley (Riverside County) | `/garage-door-repair/riverside-county/moreno-valley/` | 130 |
