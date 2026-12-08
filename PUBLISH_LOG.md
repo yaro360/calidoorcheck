@@ -23,3 +23,4 @@
 | 2026-12-04 22:22 PST | `city:riverside:moreno-valley` | Moreno Valley (Riverside County) | `/garage-door-repair/riverside-county/moreno-valley/` | 130 |
 | 2026-12-05 22:24 PST | `city:riverside:menifee` | Menifee (Riverside County) | `/garage-door-repair/riverside-county/menifee/` | 131 |
 | 2026-12-06 22:28 PST | `county:san-bernardino` | San Bernardino County hub | `/garage-door-repair/san-bernardino-county/` | 132 |
+| 2026-12-07 22:23 PST | `city:san-bernardino:ontario` | Ontario (San Bernardino County) | `/garage-door-repair/san-bernardino-county/ontario/` | 133 |

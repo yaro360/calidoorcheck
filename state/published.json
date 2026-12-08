@@ -82,5 +82,9 @@
  {
   "id": "county:san-bernardino",
   "published_at": "2026-12-06T22:28:31-08:00"
+ },
+ {
+  "id": "city:san-bernardino:ontario",
+  "published_at": "2026-12-07T22:23:53-08:00"
  }
 ]
