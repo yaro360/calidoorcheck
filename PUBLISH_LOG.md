@@ -24,3 +24,4 @@
 | 2026-12-05 22:24 PST | `city:riverside:menifee` | Menifee (Riverside County) | `/garage-door-repair/riverside-county/menifee/` | 131 |
 | 2026-12-06 22:28 PST | `county:san-bernardino` | San Bernardino County hub | `/garage-door-repair/san-bernardino-county/` | 132 |
 | 2026-12-07 22:23 PST | `city:san-bernardino:ontario` | Ontario (San Bernardino County) | `/garage-door-repair/san-bernardino-county/ontario/` | 133 |
+| 2026-12-08 22:25 PST | `city:san-bernardino:rancho-cucamonga` | Rancho Cucamonga (San Bernardino County) | `/garage-door-repair/san-bernardino-county/rancho-cucamonga/` | 134 |
