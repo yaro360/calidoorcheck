@@ -90,5 +90,9 @@
  {
   "id": "city:san-bernardino:rancho-cucamonga",
   "published_at": "2026-12-08T22:25:36-08:00"
+ },
+ {
+  "id": "city:san-bernardino:san-bernardino",
+  "published_at": "2026-12-09T22:26:34-08:00"
  }
 ]
