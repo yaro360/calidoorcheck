@@ -162,12 +162,39 @@ def find_licensed_html():
         '<a href="/garage-door-repair/">all cities</a>.</p>'
     )
 
+SOCAL_LINKS = [
+    ("Los Angeles", "los-angeles"), ("Los Angeles", "lancaster"), ("Los Angeles", "chatsworth"),
+    ("Los Angeles", "tarzana"), ("Los Angeles", "van-nuys"), ("San Diego", "san-diego"),
+]
+
+def find_licensed_socal_html():
+    """Link block for the cost guides: top-performing city pages plus the San Bernardino County hub. Only live pages are linked."""
+    items = []
+    for county, cslug in SOCAL_LINKS:
+        name = next((x for x in by_county.get(county, {}) if slug(x) == cslug and city_live(county, x)), None)
+        if name is None:
+            raise SystemExit(f"find_licensed_socal_html: {county}/{cslug} is not a live city page")
+        items.append(f'<li><a href="{city_path(county, name)}">Licensed garage door companies in {E(name)}</a> ({E(county)} County)</li>')
+    sb = "San Bernardino"
+    if sb not in live_counties:
+        raise SystemExit("find_licensed_socal_html: San Bernardino County hub is not live")
+    items.append(f'<li><a href="{county_path(sb)}">Licensed garage door companies in San Bernardino County</a></li>')
+    return (
+        "<h2>Find licensed garage door contractors in Southern California</h2>"
+        "<p>Once you have a price range, compare it with written quotes from companies that hold an active CSLB D-28 license. "
+        "Each page lists the license holders with license number, bond, and workers' comp status from CSLB public data.</p>"
+        f"<ul>{''.join(items)}</ul>"
+        '<p>More areas: <a href="/garage-door-repair/">all cities</a>.</p>'
+    )
+
 COST_GUIDES = [
     ("/garage-door-spring-replacement-cost/", "Spring replacement cost"),
     ("/garage-door-opener-replacement-cost/", "Opener installation and replacement cost"),
     ("/garage-door-cable-repair-cost/", "Cable repair cost"),
     ("/new-garage-door-installation-cost/", "New garage door installation cost"),
 ]
+
+COST_GUIDE_PATHS = {href for href, _ in COST_GUIDES}
 
 def cost_guides_html(heading="What these jobs typically cost"):
     """Contextual links to sourced cost guides, used on city, county, and related pages."""
@@ -390,7 +417,7 @@ def build_guide(g):
     answer = quick_answer_html(E(qa)) if qa else ""
     body = (
         f'<h1>{E(g["h1"])}</h1>{answer}{data_updated_html(modified)}{g["body"]}'
-        f"{render_faq(faqs)}{find_licensed_html()}{FEATURED}{lead_form()}"
+        f"{render_faq(faqs)}{find_licensed_socal_html() if g['path'] in COST_GUIDE_PATHS else find_licensed_html()}{FEATURED}{lead_form()}"
         f'<h2>Sources</h2><ol class="sources">{src}</ol>'
     )
     art = {
