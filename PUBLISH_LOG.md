@@ -26,3 +26,4 @@
 | 2026-12-07 22:23 PST | `city:san-bernardino:ontario` | Ontario (San Bernardino County) | `/garage-door-repair/san-bernardino-county/ontario/` | 133 |
 | 2026-12-08 22:25 PST | `city:san-bernardino:rancho-cucamonga` | Rancho Cucamonga (San Bernardino County) | `/garage-door-repair/san-bernardino-county/rancho-cucamonga/` | 134 |
 | 2026-12-09 22:26 PST | `city:san-bernardino:san-bernardino` | San Bernardino (San Bernardino County) | `/garage-door-repair/san-bernardino-county/san-bernardino/` | 135 |
+| 2026-12-10 22:28 PST | `city:san-bernardino:hesperia` | Hesperia (San Bernardino County) | `/garage-door-repair/san-bernardino-county/hesperia/` | 136 |
