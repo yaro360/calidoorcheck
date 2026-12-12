@@ -27,3 +27,4 @@
 | 2026-12-08 22:25 PST | `city:san-bernardino:rancho-cucamonga` | Rancho Cucamonga (San Bernardino County) | `/garage-door-repair/san-bernardino-county/rancho-cucamonga/` | 134 |
 | 2026-12-09 22:26 PST | `city:san-bernardino:san-bernardino` | San Bernardino (San Bernardino County) | `/garage-door-repair/san-bernardino-county/san-bernardino/` | 135 |
 | 2026-12-10 22:28 PST | `city:san-bernardino:hesperia` | Hesperia (San Bernardino County) | `/garage-door-repair/san-bernardino-county/hesperia/` | 136 |
+| 2026-12-11 22:24 PST | `city:san-bernardino:apple-valley` | Apple Valley (San Bernardino County) | `/garage-door-repair/san-bernardino-county/apple-valley/` | 137 |
