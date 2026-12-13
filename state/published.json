@@ -102,5 +102,9 @@
  {
   "id": "city:san-bernardino:apple-valley",
   "published_at": "2026-12-11T22:24:22-08:00"
+ },
+ {
+  "id": "county:ventura",
+  "published_at": "2026-12-12T22:30:38-08:00"
  }
 ]
