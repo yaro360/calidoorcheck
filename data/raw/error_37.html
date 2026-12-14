@@ -1,0 +1,643 @@
+
+
+
+<!doctype html>
+<!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en"> <![endif]-->
+<!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en"> <![endif]-->
+<!--[if IE 9]>    <html class="no-js ie9 oldie" lang="en"> <![endif]-->
+<!--[if (gt IE 9)]><!-->
+<html class="no-js" lang="en">
+<!--<![endif]-->
+
+<head>
+    <!--
+        California State Template
+        Version 5.0.4
+        
+        Based on Twitter Bootstrap
+    -->
+    <meta charset="utf-8" /><title>
+	CSLB Public Data Portal 
+</title><meta name="Author" content="State of California" /><meta name="Description" content="State of California" /><meta name="Keywords" content="California, government" />
+    <!-- head content, for all pages -->
+
+    <!-- Use highest compatibility mode -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- http://t.co/dKP3o1e -->
+    <meta name="HandheldFriendly" content="True" />
+    <!-- for Blackberry, AvantGo -->
+    <meta name="MobileOptimized" content="320" />
+    <!-- for Windows mobile -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" /><link href="Content/bootstrap.css" rel="stylesheet" /><link rel="stylesheet" href="css/main.css" /><link rel="stylesheet" href="css/custom.css" /><link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css" integrity="sha384-UHRtZLI+pbxtHCWp1t77Bi1L4ZtiqrqD80Kn4Z8NTSRyMA2Fd33n5dQ8lWUE00s/" crossorigin="anonymous" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,700" rel="stylesheet" type="text/css" />
+
+   
+    <!-- Custom CSS -->
+
+
+
+    <!-- selectivizr.com, emulates CSS3 pseudo-classes and attribute selectors in Internet Explorer 6-8 -->
+    <!--[if (lt IE 9) & (!IEMobile)]>
+<script src="/js/libs/selectivizr-min.js"></script>
+<![endif]-->
+
+
+    <!-- For iPad 3-->
+    <link rel="apple-touch-icon" sizes="144x144" href="images/apple-touch-icon-144x144.png" />
+    <!-- For iPhone 4 -->
+    <link rel="apple-touch-icon" sizes="114x114" href="images/apple-touch-icon-114x114.png" />
+    <!-- For iPad 1-->
+    <link rel="apple-touch-icon" sizes="72x72" href="/images/apple-touch-icon-72x72.png" />
+    <!-- For iPhone 3G, iPod Touch and Android -->
+    <link rel="apple-touch-icon" href="images/apple-touch-icon-57x57.png" />
+    <!-- For Nokia -->
+    <link rel="shortcut icon" href="images/apple-touch-icon-57x57.png" />
+    <!-- For everything else -->
+    <link rel="shortcut icon" href="/favicon.ico" />
+
+    <!-- Activate ClearType for Mobile IE -->
+    <!--[if IE]>
+<meta http-equiv="cleartype" content="on" />-->
+
+<!-- HTML5 shim and Respond js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+  <script src="/js/libs/html5shiv.min.js"></script>
+  <script src="/js/libs/respond.min.js"></script>
+<![endif]-->
+
+
+    <!-- Load jQuery from CDN with fallback to local copy -->
+   <script src="https://code.jquery.com/jquery-3.6.1.min.js" integrity="sha256-o88AwQnZB+VDvE9tvIXrMQaPlFFSUTR+nldQm1LuPXQ=" crossorigin="anonymous"></script>
+    <script>
+        //Fall back to local copy if no jquery found
+        if (typeof jQuery == 'undefined') {
+            document.write(unescape("%3Cscript src='/js/libs/jquery-3.2.1.min.js' type='text/javascript'%3E%3C/script%3E"));
+        }
+</script>
+    <!-- Load jQuery migrate from CDN with fallback to local copy -->
+    <script src="https://code.jquery.com/jquery-migrate-3.4.0.min.js" integrity="sha256-mBCu5+bVfYzOqpYyK4jm30ZxAZRomuErKEFJFIyrwvM=" crossorigin="anonymous"></script>
+    <script>
+        //Fall back to local copy if no jQuery migrate found
+        if (typeof jQuery.migrateWarnings == 'undefined') { // or typeof jQuery.fn.live == 'undefined'
+            document.write(unescape("%3Cscript src='/js/libs/jquery-migrate-3.0.1.js' type='text/javascript'%3E%3C/script%3E"));
+        }
+
+</script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1W465E5H9H"></script>
+    <script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', 'G-1W465E5H9H');</script>
+
+    <!-- Include Google Analytics -->
+    <script type="text/javascript">
+
+        var _gaq = _gaq || [];
+        _gaq.push(['_setAccount', 'UA-8901380-1']); // Step 4: your google analytics profile code, either from your own google account, or contact eServices to have one set up for you
+        _gaq.push(['_gat._anonymizeIp']);
+        _gaq.push(['_setDomainName', '.ca.gov']);
+        _gaq.push(['_trackPageview']);
+
+        _gaq.push(['b._setAccount', 'UA-3419582-2']); // statewide analytics - do not remove or change
+        _gaq.push(['b._setDomainName', '.ca.gov']);
+        _gaq.push(['b._trackPageview']);
+
+        (function () {
+            var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+            ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+        })();
+
+</script>
+
+</head>
+
+<body id="MasterBodyNode">
+    <header role="banner" id="header" class="global-header fixed">
+        <div id="skip-to-content"><a href="#main-content">Skip to Main Content</a></div>
+        <!-- Location Bar -->
+        
+        <a href="http://www.ca.gov/" style="float: left; border-bottom: none;">
+            <img src="images/header-ca_gov.png" alt="CA.gov" style="height: 75%; margin-top: .5em; vertical-align: middle;" /></a>
+        <a href="/onlineservices/Dataportal/" title="Back to Home Page"  style="width: 100%; margin: 0 auto; text-align: center; border-bottom: none; margin-left: -96px;">
+            <img src="images/CSLB_whiteLogoHeader.png" alt="CSLB Search Logo" class="logoCSLBSearch" style="height:60px; vertical-align:bottom"  /></a>
+        
+        
+    
+    </header>
+
+
+    <div id="main-content" class="main-content" role="main" >
+        
+        
+
+        <div class="section" id="main" >
+            
+    <link href="css/jquery.multiselect.css" rel="stylesheet" />
+    <script src="Scripts/jquery.multiselect.js"></script>
+    
+    <form method="post" action="./ListByCounty" onsubmit="javascript:return WebForm_OnSubmit();" id="frmMain">
+<div class="aspNetHidden">
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['frmMain'];
+if (!theForm) {
+    theForm = document.frmMain;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/OnlineServices/DataPortal/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZHWB-3mVwtWfeBTe7XlpO4oXjSeF-Rb5GOiW8Ud9F9_r9sfCLCxrBnUG1jkcPimbAw2&amp;t=639319279518729781" type="text/javascript"></script>
+
+
+<script src="/OnlineServices/DataPortal/ScriptResource.axd?d=nv7asgRUU0tRmHNR2D6t1IwVTBHKwqtY7vobV_ECTY_2ljDPQqWtYNtX5ZVOo-pecuZW3E5WubA_SgTb05_Ve36n-scaZWZqmLDrGTlvRM8Hf4Lrk_wd30gPLaGIW6SQVXK7AXVkUwF4_zcVx4JXrQ2&amp;t=3a94bf76" type="text/javascript"></script>
+<script src="Scripts/WebForms/MsAjax/MicrosoftAjax.js" type="text/javascript"></script>
+<script src="Scripts/WebForms/MsAjax/MicrosoftAjaxWebForms.js" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+function WebForm_OnSubmit() {
+if (typeof(ValidatorOnSubmit) == "function" && ValidatorOnSubmit() == false) return false;
+return true;
+}
+//]]>
+</script>
+
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="9928E74E" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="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" />
+</div>
+        <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('ctl00$MainContent$smPanel', 'frmMain', [], [], [], 90, 'ctl00');
+//]]>
+</script>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-12">
+                    <h1>LIST BY CLASSIFICATION AND COUNTY </h1>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-3">
+                    <strong>What can I Download?</strong>
+                </div>
+                <div class="col-sm-9">
+                    <p>A list of licensed contractors in up to ten (10) license classifications, in up to ten (10) counties. </p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-3">
+                    <strong>Information Provided</strong>
+                </div>
+                <div class="col-sm-9">
+                    <p>Currently renewed licenses, including: </p>
+                    <ul>
+                        <li>License Number  </li>
+                        <li>Business Name </li>
+                        <li>Address  </li>
+                        <li>Telephone Number  </li>
+                        <li>License Status  </li>
+                        <li>Classification(s)  </li>
+                        <li>Bond Information  </li>
+                        <li>Workers’ Compensation Insurance Information</li>
+                    </ul>
+                   <p><strong>NOTE: Email addresses are not provided</strong> (<a href="http://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=27.">Business & Professions Code Section 27</a>)</p>
+
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-3">
+                    <strong><span style="color: #B30000">Disclaimer</span>
+                        <br />
+                        (Please read)</strong>
+                </div>
+                <div class="col-sm-9">
+                    <p>
+                        The information provided is current at the time the list is downloaded. Changes to a contractor’s license status can occur at any time. To verify the current status of a license, use our <a href="/OnlineServices/CheckLicenseII/CheckLicense.aspx">Instant License Check</a> feature.
+                    </p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-3"><strong>Format</strong></div>
+                <div class="col-sm-9">
+                    <p>The list is available in Excel (.xls) format. </p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-3"><strong>Fee</strong></div>
+                <div class="col-sm-9">
+                    <p>There is no charge for this service.</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-3"><strong>Additional Resources</strong></div>
+                <div class="col-sm-9">
+                    <ul>
+                        <li><a title="CSLB License Classification List" href="http://www.cslb.ca.gov/About_Us/Library/Licensing_Classifications/" target="_blank">Click here</a> for list and description of all license classifications.</li>
+                         <li><a title="Workers' Compensation Insurance company code list" href="https://cslb.ca.gov/OnlineServices/InsuranceSearch/WCRequest.aspx" target="_blank">Click here</a> for Workers’ Compensation/Liability Insurance Company Information. </li>
+                        <li><a   title="Surety list search" href="https://cslb.ca.gov/OnlineServices/InsuranceSearch/INSRequest.aspx" target="_blank">Click here</a> for Surety Company Information.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div id="MainContent_vsClassification" class="warning " style="display:none;">
+
+</div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12">
+                    <label for="lbClassification" id="MainContent_lblClassification" class="searchTitle">Select License Classification(s) (Select up to 10)</label>
+                    <select size="4" name="ctl00$MainContent$lbClassification" multiple="multiple" id="lbClassification" class="dataInput 3col active " data-style="btn-info">
+	<option value="A">A - General Engineering Contractor</option>
+	<option value="B">B - General Building Contractor</option>
+	<option value="B-2">B-2 – Residential Remodeling Contractor</option>
+	<option value="C-2">C-2 - Insulation and Acoustical Contractor</option>
+	<option value="C-4">C-4 - Boiler, Hot Water Heating and Steam Fitting Contractor</option>
+	<option value="C-5">C-5 - Framing and Rough Carpentry Contractor</option>
+	<option value="C-6">C-6 - Cabinet, Millwork and Finish Carpentry Contractor</option>
+	<option value="C-7">C-7 - Low Voltage Systems Contractor</option>
+	<option value="C-8">C-8 - Concrete Contractor</option>
+	<option value="C-9">C-9 - Drywall Contractor</option>
+	<option value="C-10">C-10 - Electrical Contractor</option>
+	<option value="C-11">C-11 - Elevator Contractor</option>
+	<option value="C-12">C-12 - Earthwork and Paving Contractors</option>
+	<option value="C-13">C-13 - Fencing Contractor</option>
+	<option value="C-15">C-15 - Flooring and Floor Covering Contractors</option>
+	<option value="C-16">C-16 - Fire Protection Contractor</option>
+	<option value="C-17">C-17 - Glazing Contractor</option>
+	<option value="C-20">C-20 - Warm-Air Heating, Ventilating and Air-Conditioning Contractor</option>
+	<option value="C-21">C-21 - Building Moving/Demolition Contractor</option>
+	<option value="C-22">C-22 - Asbestos Abatement Contractor</option>
+	<option value="C-23">C-23 - Ornamental Metal Contractor</option>
+	<option value="C-27">C-27 - Landscaping Contractor</option>
+	<option value="C-28">C-28 - Lock and Security Equipment Contractor</option>
+	<option value="C-29">C-29 - Masonry Contractor</option>
+	<option value="C-31">C-31 - Construction Zone Traffic Control Contractor</option>
+	<option value="C-32">C-32 - Parking and Highway Improvement Contractor</option>
+	<option value="C-33">C-33 - Painting and Decorating Contractor</option>
+	<option value="C-34">C-34 - Pipeline Contractor</option>
+	<option value="C-35">C-35 - Lathing and Plastering Contractor</option>
+	<option value="C-36">C-36 - Plumbing Contractor</option>
+	<option value="C-38">C-38 - Refrigeration Contractor</option>
+	<option value="C-39">C-39 - Roofing Contractor</option>
+	<option value="C-42">C-42 - Sanitation System Contractor</option>
+	<option value="C-43">C-43 - Sheet Metal Contractor</option>
+	<option value="C-45">C-45 - Sign Contractor</option>
+	<option value="C-46">C-46 - Solar Contractor</option>
+	<option value="C-47">C-47 - General Manufactured Housing Contractor</option>
+	<option value="C-49">C-49 - Tree and Palm Contractor</option>
+	<option value="C-50">C-50 - Reinforcing Steel Contractor</option>
+	<option value="C-51">C-51 - Structural Steel Contractor</option>
+	<option value="C-53">C-53 - Swimming Pool Contractor</option>
+	<option value="C-54">C-54 - Ceramic and Mosaic Tile Contractor</option>
+	<option value="C-55">C-55 - Water Conditioning Contractor</option>
+	<option value="C-57">C-57 - Well Drilling Contractor</option>
+	<option value="C-60">C-60 - Welding Contractor</option>
+	<option value="C-61">C-61 - Limited Specialty Classification</option>
+	<option value="C-61/D-3">C-61/D-3 - Awnings Contractor</option>
+	<option value="C-61/D-4">C-61/D-4 - Central Vacuum Systems Contractor</option>
+	<option value="C-61/D-6">C-61/D-6 - Concrete-Related Services Contractor</option>
+	<option value="C-61/D-9">C-61/D-9 - Drilling, Blasting and Oil Field Work Contractor</option>
+	<option value="C-61/D-10">C-61/D-10 - Elevated Floors Contractor</option>
+	<option value="C-61/D-12">C-61/D-12 - Synthetic Products Contractor</option>
+	<option value="C-61/D-16">C-61/D-16 - Hardware, Locks and Safes Contractor</option>
+	<option value="C-61/D-21">C-61/D-21 - Machinery and Pumps Contractor</option>
+	<option value="C-61/D-24">C-61/D-24 - Metal Products Contractor</option>
+	<option selected="selected" value="C-61/D-28">C-61/D-28 - Doors, Gates and Activating Devices Contractor</option>
+	<option value="C-61/D-29">C-61/D-29 - Paperhanging Contractor</option>
+	<option value="C-61/D-30">C-61/D-30 - Pile Driving and Pressure Foundation Jacking Contractor</option>
+	<option value="C-61/D-31">C-61/D-31 - Pole Installation and Maintenance Contractor</option>
+	<option value="C-61/D-34">C-61/D-34 - Prefabricated Equipment Contractor</option>
+	<option value="C-61/D-35">C-61/D-35 - Pool and Spa Maintenance Contractor</option>
+	<option value="C-61/D-38">C-61/D-38 - Sand and Water Blasting Contractor</option>
+	<option value="C-61/D-39">C-61/D-39 - Scaffolding Contractor</option>
+	<option value="C-61/D-40">C-61/D-40 - Service Station Equipment and Maintenance Contractor</option>
+	<option value="C-61/D-41">C-61/D-41 - Siding and Decking Contractor</option>
+	<option value="C-61/D-42">C-61/D-42 - Non-Electrical Sign Installation</option>
+	<option value="C-61/D-49">C-61/D-49 - Tree Service Contractor</option>
+	<option value="C-61/D-50">C-61/D-50 - Suspended Ceilings Contractor</option>
+	<option value="C-61/D-52">C-61/D-52 - Window Coverings Contractor</option>
+	<option value="C-61/D-53">C-61/D-53 - Wood Tanks Contractor</option>
+	<option value="C-61/D-56">C-61/D-56 - Trenching Only Contractor</option>
+	<option value="C-61/D-59">C-61/D-59 - Hydroseed Spraying Contractor</option>
+	<option value="C-61/D-62">C-61/D-62 - Air and Water Balancing Contractor</option>
+	<option value="C-61/D-63">C-61/D-63 - Construction Clean-up Contractor</option>
+	<option value="C-61/D-64">C-61/D-64 - Non-specialized Contractor</option>
+	<option value="C-61/D-65">C-61/D-65 - Weatherization and Energy Conservation Contractor</option>
+	<option value="ASB">ASB - Asbestos Certification</option>
+	<option value="HAZ">HAZ - Hazardous Substance Removal Certification</option>
+
+</select>
+                    <span id="MainContent_rfvClassification" style="display:none;"></span>
+                    
+                </div>
+            </div>
+            <hr />
+            <div class="row">
+                <div class="col-sm-12">
+                    <label for="lbCounty" id="MainContent_lblCounty" class="searchTitle ">Select County/Counties (Select up to 10)</label>
+                    <select size="4" name="ctl00$MainContent$lbCounty" multiple="multiple" id="lbCounty" class="dataInput 3col active" data-maximum-selection-length="10" data-style="btn-info">
+	<option value="1">Alameda</option>
+	<option value="2">Alpine</option>
+	<option value="3">Amador</option>
+	<option value="4">Butte</option>
+	<option value="5">Calaveras</option>
+	<option value="6">Colusa</option>
+	<option value="7">Contra Costa</option>
+	<option value="8">Del Norte</option>
+	<option value="9">El Dorado</option>
+	<option value="10">Fresno</option>
+	<option value="11">Glenn</option>
+	<option value="12">Humboldt</option>
+	<option value="13">Imperial</option>
+	<option value="14">Inyo</option>
+	<option value="15">Kern</option>
+	<option value="16">Kings</option>
+	<option value="17">Lake</option>
+	<option value="18">Lassen</option>
+	<option value="19">Los Angeles</option>
+	<option value="20">Madera</option>
+	<option value="21">Marin</option>
+	<option value="22">Mariposa</option>
+	<option value="23">Mendocino</option>
+	<option value="24">Merced</option>
+	<option value="25">Modoc</option>
+	<option value="26">Mono</option>
+	<option value="27">Monterey</option>
+	<option value="28">Napa</option>
+	<option value="29">Nevada</option>
+	<option value="30">Orange</option>
+	<option value="31">Placer</option>
+	<option value="32">Plumas</option>
+	<option value="33">Riverside</option>
+	<option value="34">Sacramento</option>
+	<option value="35">San Benito</option>
+	<option value="36">San Bernardino</option>
+	<option selected="selected" value="37">San Diego</option>
+	<option value="38">San Francisco</option>
+	<option value="39">San Joaquin</option>
+	<option value="40">San Luis Obispo</option>
+	<option value="41">San Mateo</option>
+	<option value="42">Santa Barbara</option>
+	<option value="43">Santa Clara</option>
+	<option value="44">Santa Cruz</option>
+	<option value="45">Shasta</option>
+	<option value="46">Sierra</option>
+	<option value="47">Siskiyou</option>
+	<option value="48">Solano</option>
+	<option value="49">Sonoma</option>
+	<option value="50">Stanislaus</option>
+	<option value="51">Sutter</option>
+	<option value="52">Tehama</option>
+	<option value="53">Trinity</option>
+	<option value="54">Tulare</option>
+	<option value="55">Tuolumne</option>
+	<option value="56">Ventura</option>
+	<option value="57">Yolo</option>
+	<option value="58">Yuba</option>
+
+</select>
+                    <span id="MainContent_rfvCounty" style="display:none;"></span>
+                </div>
+            </div>
+            <hr />
+            <div>
+                <div class="col-sm-12">
+                    <input type="button" name="ctl00$MainContent$btnSearch" value="Download" onclick="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$MainContent$btnSearch&quot;, &quot;&quot;, true, &quot;classification&quot;, &quot;&quot;, false, true))" id="btnSearch" title="Click to download the search result" class="btn btn-lg  btn-primary" style="width:125px;" />
+                    <input type="reset" name="clear" id="clear" class="btn btn-lg btn-default" style="width: 125px" value="Clear" />
+                    <input type="button" name="ctl00$MainContent$btnBack" value="Back" onclick="javascript:__doPostBack(&#39;ctl00$MainContent$btnBack&#39;,&#39;&#39;)" id="btnBack" title="back to main page" class="btn btn-lg  btn-default" style="width:125px;" />
+
+                </div>
+            </div>
+        </div>
+        <script>
+            
+            var parameter = Sys.WebForms.PageRequestManager.getInstance();
+
+            $(document).ready(function () {
+
+                var myMaxSelAllowed = 10;
+                $("#divProcessing").hide();
+                $('select[multiple].active.3col').multiselect({
+                    columns: 1,
+                    placeholder: 'Select ',
+                    search: true,
+                    selectAll: false,
+                });
+
+                $("#lbCounty").change(function (event) {
+                    var $multiSel = $(this);
+                    var $checkboxes = $multiSel.next().find("input[type='checkbox']").not(":checked");
+                    if ($multiSel.find("option:selected").length >= myMaxSelAllowed) {
+                        $checkboxes.prop("disabled", true);
+                    } else {
+                        $checkboxes.prop("disabled", false);
+                    }
+                });
+                $("#lbClassification").change(function (event) {
+                    var $multiSel = $(this);
+                    var $checkboxes = $multiSel.next().find("input[type='checkbox']").not(":checked");
+                    if ($multiSel.find("option:selected").length >= myMaxSelAllowed) {
+                        $checkboxes.prop("disabled", true);
+                    } else {
+                        $checkboxes.prop("disabled", false);
+                    }
+                });
+
+                $("#btnSearch").click(function () {
+                    $("#lblErrorMessage").hide();
+                    if (!Page_ClientValidate()) {
+                        return false;
+                    }
+                    else {
+                        //loadWaitingSpinner();
+                        //checkCookie();
+                       // $(this).val('Processing..')
+                       // $("#divProcessing").show();
+                    }
+
+                });
+                $("#clear").click(function () {
+                    $("select[multiple]").val([]);
+                    $("select[multiple].active.3col").multiselect('reload')
+                    $("#dvClassification").show();
+                    $('#btnSearch').css('opacity', 1);
+                    $('#btnSearch').attr('disabled', false);
+                })
+
+            });
+            function loadWaitingSpinner() {
+                $('#btnSearch').attr('disabled', true);
+                $('#btnSearch').css('opacity', 0.5);
+            }
+            function checkCookie() {
+                var verif = window.setInterval(isWaitingCookie, 500, verif);
+            }
+            function isWaitingCookie(verif) {
+                var loadState = getCookie("waitingCookie");
+
+                if (loadState == "done") {
+                    $("#divProcessing").hide();
+                    $('#btnSearch').val("Download")
+                    clearInterval(verif);
+                    document.cookie = "waitingCookie=''; expires=Tue, 31 Dec 1985 21:00:00 UTC;";
+                    removeWaitingSpinner();
+                }
+            }
+            function getCookie(cookieName) {
+                var name = cookieName + "=";
+                var cookies = document.cookie
+                var cs = cookies.split(';');
+                for (var i = 0; i < cs.length; i++) {
+                    var c = cs[i];
+                    while (c.charAt(0) == ' ') {
+                        c = c.substring(1);
+                    }
+                    if (c.indexOf(name) == 0) {
+                        return c.substring(name.length, c.length);
+                    }
+                }
+                return "";
+            }
+            function removeWaitingSpinner() {
+                $('#btnSearch').css('opacity', 1);
+                $('#btnSearch').attr('disabled', false);
+            }
+        </script>
+        <div id="divProcessing" class="modal">
+            <!-- Modal content -->
+            <div class="modal-content">
+                <p class="text-center">
+                    Processing, please wait . . .
+                    <img alt="Processing your request " src="images/fancybox/fancybox_loading.gif" />
+                </p>
+            </div>
+        </div>
+    
+<script type="text/javascript">
+//<![CDATA[
+var Page_ValidationSummaries =  new Array(document.getElementById("MainContent_vsClassification"));
+var Page_Validators =  new Array(document.getElementById("MainContent_rfvClassification"), document.getElementById("MainContent_rfvCounty"));
+//]]>
+</script>
+
+<script type="text/javascript">
+//<![CDATA[
+var MainContent_vsClassification = document.all ? document.all["MainContent_vsClassification"] : document.getElementById("MainContent_vsClassification");
+MainContent_vsClassification.validationGroup = "classification";
+var MainContent_rfvClassification = document.all ? document.all["MainContent_rfvClassification"] : document.getElementById("MainContent_rfvClassification");
+MainContent_rfvClassification.controltovalidate = "lbClassification";
+MainContent_rfvClassification.focusOnError = "t";
+MainContent_rfvClassification.errormessage = "Please select at least one License Type (Classification).";
+MainContent_rfvClassification.display = "None";
+MainContent_rfvClassification.validationGroup = "classification";
+MainContent_rfvClassification.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+MainContent_rfvClassification.initialvalue = "";
+var MainContent_rfvCounty = document.all ? document.all["MainContent_rfvCounty"] : document.getElementById("MainContent_rfvCounty");
+MainContent_rfvCounty.controltovalidate = "lbCounty";
+MainContent_rfvCounty.focusOnError = "t";
+MainContent_rfvCounty.errormessage = "Please select at least one County.";
+MainContent_rfvCounty.display = "None";
+MainContent_rfvCounty.validationGroup = "classification";
+MainContent_rfvCounty.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+MainContent_rfvCounty.initialvalue = "";
+//]]>
+</script>
+
+
+<script type="text/javascript">
+//<![CDATA[
+
+(function(id) {
+    var e = document.getElementById(id);
+    if (e) {
+        e.dispose = function() {
+            Array.remove(Page_ValidationSummaries, document.getElementById(id));
+        }
+        e = null;
+    }
+})('MainContent_vsClassification');
+
+var Page_ValidationActive = false;
+if (typeof(ValidatorOnLoad) == "function") {
+    ValidatorOnLoad();
+}
+
+function ValidatorOnSubmit() {
+    if (Page_ValidationActive) {
+        return ValidatorCommonOnSubmit();
+    }
+    else {
+        return true;
+    }
+}
+        
+document.getElementById('MainContent_rfvClassification').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('MainContent_rfvClassification'));
+}
+
+document.getElementById('MainContent_rfvCounty').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('MainContent_rfvCounty'));
+}
+//]]>
+</script>
+</form>
+
+        </div>
+
+    </div>
+    <!-- Global Footer -->
+    <footer id="footer">
+        <div class="third hidethird">
+            <a style="border-bottom:none" href="http://www.cslb.ca.gov">
+                <img src="images/CSLB_whiteLogo.png" alt="Contractor State Licensing Board" />
+            </a>
+        </div>
+            <div class="third">
+
+                <ul class="icons">
+                    <li><a href="#skip-to-content">Back to Top</a></li>
+                    <li><a href="https://www.ca.gov/use/">Conditions of Use</a></li>
+                    <li><a href="https://www.dca.ca.gov/about_dca/privacy_policy.shtml">Privacy Policy</a></li>
+                    <li><a href="http://www.cslb.ca.gov/About_Us/Accessibility.aspx">Accessibility</a></li>
+                    <li><a href="http://www.cslb.ca.gov/About_Us/Contact_CSLB.aspx">Contact Us</a></li>
+                </ul>
+
+                
+            
+                <p class="copyright" >Copyright &copy;
+                <script>document.write(new Date().getFullYear())</script>
+                State of California</p>
+        </div>
+
+   
+    </footer>
+    <!-- Extra Decorative Content -->
+    <div class="decoration-last">&nbsp;</div>
+
+    <script>
+        $(document).ready(function () {
+            // Backward compatability fix for removing wrapper on new "sections"
+            $('.main-primary > .section').closest('div.wrapper').removeClass('wrapper');
+        });
+</script>
+</body>
+</html>
