@@ -29,3 +29,4 @@
 | 2026-12-10 22:28 PST | `city:san-bernardino:hesperia` | Hesperia (San Bernardino County) | `/garage-door-repair/san-bernardino-county/hesperia/` | 136 |
 | 2026-12-11 22:24 PST | `city:san-bernardino:apple-valley` | Apple Valley (San Bernardino County) | `/garage-door-repair/san-bernardino-county/apple-valley/` | 137 |
 | 2026-12-12 22:30 PST | `county:ventura` | Ventura County hub | `/garage-door-repair/ventura-county/` | 138 |
+| 2026-12-13 22:28 PST | `city:ventura:simi-valley` | Simi Valley (Ventura County) | `/garage-door-repair/ventura-county/simi-valley/` | 141 |
