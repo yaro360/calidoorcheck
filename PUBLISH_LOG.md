@@ -31,3 +31,4 @@
 | 2026-12-12 22:30 PST | `county:ventura` | Ventura County hub | `/garage-door-repair/ventura-county/` | 138 |
 | 2026-12-13 22:28 PST | `city:ventura:simi-valley` | Simi Valley (Ventura County) | `/garage-door-repair/ventura-county/simi-valley/` | 141 |
 | 2026-12-14 22:28 PST | `city:ventura:oxnard` | Oxnard (Ventura County) | `/garage-door-repair/ventura-county/oxnard/` | 142 |
+| 2026-12-15 22:21 PST | `city:ventura:ventura` | Ventura (Ventura County) | `/garage-door-repair/ventura-county/ventura/` | 143 |
