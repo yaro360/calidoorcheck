@@ -122,5 +122,9 @@
  {
   "id": "city:ventura:thousand-oaks",
   "published_at": "2026-12-16T22:29:34-08:00"
+ },
+ {
+  "id": "report:wc-la",
+  "published_at": "2026-12-17T22:28:50-08:00"
  }
 ]
