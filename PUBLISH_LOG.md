@@ -35,3 +35,4 @@
 | 2026-12-16 22:29 PST | `city:ventura:thousand-oaks` | Thousand Oaks (Ventura County) | `/garage-door-repair/ventura-county/thousand-oaks/` | 144 |
 | 2026-12-17 22:28 PST | `report:wc-la` | LA County: companies with workers' comp on file | `/reports/los-angeles-county-garage-door-companies-workers-comp/` | 145 |
 | 2026-12-18 22:25 PST | `report:new-2026-la` | LA County: new D-28 licenses in 2026 | `/reports/new-garage-door-licenses-los-angeles-county-2026/` | 146 |
+| 2026-12-19 22:26 PST | `report:longest-la` | LA County: longest-licensed companies | `/reports/longest-licensed-garage-door-companies-los-angeles-county/` | 147 |
