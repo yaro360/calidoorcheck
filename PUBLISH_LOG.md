@@ -37,3 +37,4 @@
 | 2026-12-18 22:25 PST | `report:new-2026-la` | LA County: new D-28 licenses in 2026 | `/reports/new-garage-door-licenses-los-angeles-county-2026/` | 146 |
 | 2026-12-19 22:26 PST | `report:longest-la` | LA County: longest-licensed companies | `/reports/longest-licensed-garage-door-companies-los-angeles-county/` | 147 |
 | 2026-12-20 22:26 PST | `report:wc-orange` | Orange County: companies with workers' comp on file | `/reports/orange-county-garage-door-companies-workers-comp/` | 148 |
+| 2026-12-21 22:21 PST | `guide:garage-door-tune-up-cost` | Tune-up cost + $97 trap | `/garage-door-tune-up-cost/` | 149 |
