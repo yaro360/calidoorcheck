@@ -14,6 +14,7 @@ About and methodology: https://calidoorcheck.com/about/
 - [Home](https://calidoorcheck.com/): Search licensed garage door companies by city or ZIP.
 - [All cities](https://calidoorcheck.com/garage-door-repair/): Directory index for Southern California.
 - [About](https://calidoorcheck.com/about/): Data source, methodology, and what we don't do.
+- [License and quote checker](https://calidoorcheck.com/check/): Free tool to look up active SoCal CSLB D-28 licenses by company, license number, city, or county, and compare a quote with published price ranges.
 - [Los Angeles County](https://calidoorcheck.com/garage-door-repair/los-angeles-county/): 570 active D-28 license holders, by city.
 - [Orange County](https://calidoorcheck.com/garage-door-repair/orange-county/): 286 active D-28 license holders, by city.
 - [San Diego County](https://calidoorcheck.com/garage-door-repair/san-diego-county/): 262 active D-28 license holders, by city.
@@ -31,6 +32,7 @@ About and methodology: https://calidoorcheck.com/about/
 - [New garage door installation cost](https://calidoorcheck.com/new-garage-door-installation-cost/): What a new garage door costs to install in 2026, from Angi (national and Los Angeles), HomeAdvisor, HomeGuide, Fixr, This Old House, and Yelp, including single vs. double doors, labor, and Los Angeles figures.
 - [Garage door tune-up cost, and the $97 tune-up trap](https://calidoorcheck.com/garage-door-tune-up-cost/): What a garage door tune-up costs according to published data, what it should include, and why a cheap tune-up ad can turn into a four-figure bill.
 - [Written estimate checklist for garage door repairs](https://calidoorcheck.com/written-estimate-checklist/): What a California garage door repair estimate and contract should show before work starts, based on CSLB consumer guidance.
+- [Torsion vs. extension garage door springs: what's the difference?](https://calidoorcheck.com/torsion-vs-extension-springs/): Torsion vs. extension garage door springs compared with sourced figures from This Old House, Angi (national and Los Angeles), HomeGuide, HomeAdvisor, Fixr, DASMA and Garaga: lifespan, replacement and conversion cost, safety cables, headroom, and red flags for SoCal homeowners.
 
 ## How to cite this site
 

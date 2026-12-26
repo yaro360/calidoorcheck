@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """CaliDoorCheck static site generator. Rebuilds site/ from data/, content/, queue.json and state/published.json."""
 import json, re, html, shutil, pathlib, datetime
-from collections import defaultdict
+from collections import defaultdict, Counter
 from urllib.parse import urlparse
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -91,7 +91,7 @@ def city_live(c, city):
 PAGES = []  # (path, lastmod)
 
 # ---------- templates ----------
-NAV = [("/", "Find a pro"), ("/how-to-check-a-garage-door-contractor-license/", "Check a license"),
+NAV = [("/", "Find a pro"), ("/check/", "License & quote checker"), ("/how-to-check-a-garage-door-contractor-license/", "Check a license"),
        ("/garage-door-repair-scams/", "Scams"), ("/garage-door-spring-replacement-cost/", "Prices")]
 
 CSLB_LIST = "https://www.cslb.ca.gov/onlineservices/dataportal/ListByCounty"
@@ -195,6 +195,8 @@ COST_GUIDES = [
 ]
 
 COST_GUIDE_PATHS = {href for href, _ in COST_GUIDES}
+TOOL_LINK_GUIDES = {"/torsion-vs-extension-springs/", "/garage-door-tune-up-cost/"}
+SOCAL_LINK_GUIDES = {"/torsion-vs-extension-springs/"}
 
 def cost_guides_html(heading="What these jobs typically cost"):
     """Contextual links to sourced cost guides, used on city, county, and related pages."""
@@ -417,7 +419,7 @@ def build_guide(g):
     answer = quick_answer_html(E(qa)) if qa else ""
     body = (
         f'<h1>{E(g["h1"])}</h1>{answer}{data_updated_html(modified)}{g["body"]}'
-        f"{render_faq(faqs)}{find_licensed_socal_html() if g['path'] in COST_GUIDE_PATHS else find_licensed_html()}{FEATURED}{lead_form()}"
+        f"{render_faq(faqs)}{check_tool_cta() if (g['path'] in COST_GUIDE_PATHS or g['path'] in TOOL_LINK_GUIDES) else ''}{find_licensed_socal_html() if (g['path'] in COST_GUIDE_PATHS or g['path'] in SOCAL_LINK_GUIDES) else find_licensed_html()}{FEATURED}{lead_form()}"
         f'<h2>Sources</h2><ol class="sources">{src}</ol>'
     )
     art = {
@@ -438,6 +440,99 @@ def build_guide(g):
     page(g["path"], f'{g["title"]} | {BRAND}', g["description"], body, schema,
          [("Home", "/"), (g["h1"], g["path"])], modified, og_type="article")
 
+def report_published(q):
+    """Date the report first went live, from state/published.json (falls back to the data date)."""
+    rec = PUB_IDS.get(q["id"]) or {}
+    return (rec.get("published_at") or FETCHED)[:10]
+
+def report_extras(q, c, rows, sel):
+    """Quick answer text and FAQs for a report, computed only from the CSLB rows already used on the page."""
+    src = f'<a href="{CSLB_LIST}">CSLB public List by Classification and County</a> for C-61/D-28, downloaded {FETCHED}'
+    confirm = f'Licenses change daily; confirm on <a href="{CSLB_CHECK}">CSLB Instant License Check</a>.'
+    source_faq = {
+        "q": "Where does this report's data come from?",
+        "a": (f"The {src}. We list currently renewed licenses with status Clear whose business address of record is in {E(c)} County. "
+              f"We do not publish reviews or ratings. {confirm}"),
+    }
+    if q["report"] == "wc_insured":
+        n, k = len(rows), len(sel)
+        exempt = sum(1 for r in rows if r["workers_comp_type"] == "Exempt")
+        leasing = sum(1 for r in rows if r["workers_comp_type"].startswith("Leasing Firm"))
+        nocur = sum(1 for r in rows if r["workers_comp_type"] == "License does not have current W/C")
+        others = []
+        if exempt: others.append(f"{exempt} are marked exempt (no employees declared)")
+        if leasing: others.append(f"{leasing} {'is' if leasing == 1 else 'are'} listed as \"Leasing Firm, Temp Agency, etc\"")
+        if nocur: others.append(f"{nocur} {'shows' if nocur == 1 else 'show'} no current workers' comp on the license")
+        rest = len(rows) - k - exempt - leasing - nocur
+        if rest > 0: others.append(f"{rest} have another or blank workers' comp status")
+        others_txt = "; ".join(others)
+        pct = round(100 * k / n) if n else 0
+        qa = (f"{k} of the {n} active CSLB D-28 license holders with a business address in {E(c)} County "
+              f"show a workers' compensation insurance policy on file, as of the CSLB list downloaded {FETCHED}"
+              + (f". Of the rest, {others_txt}." if others_txt else "."))
+        faqs = [
+            {"q": f"How many {c} County garage door companies have workers' comp insurance on file?",
+             "a": (f"{k} of the {n} active D-28 license holders with a business address in {E(c)} County ({pct}%) show a workers' "
+                   f"compensation insurance policy on file, according to CSLB data downloaded {FETCHED}. {confirm}")},
+            {"q": f"What workers' comp status do the other {c} County D-28 license holders show?",
+             "a": ((f"Of the {n - k} that do not show a workers' compensation insurance policy, {others_txt}, according to CSLB data downloaded {FETCHED}.")
+                   if others_txt else f"All {n} show a workers' compensation insurance policy on file.")},
+            {"q": "Why does workers' comp status matter when hiring a garage door company?",
+             "a": ("CSLB warns that if an uninsured worker is injured on your property you could be financially liable. "
+                   "A company marked exempt has declared no employees, so ask who will actually do the work and "
+                   '<a href="/how-to-check-a-garage-door-contractor-license/">check the license</a> before hiring.')},
+            source_faq,
+        ]
+    elif q["report"] == "new_licenses":
+        yr = q["year"]; k = len(sel); n = len(rows)
+        cities = Counter(r["city"] for r in sel)
+        top = cities.most_common()
+        top_txt = ""
+        if top:
+            best = top[0][1]
+            names = sorted(x for x, v in top if v == best)
+            joined = E(names[0]) if len(names) == 1 else ", ".join(E(x) for x in names[:-1]) + " and " + E(names[-1])
+            top_txt = (f" The city with the most is {joined}, with {best}." if len(names) == 1
+                       else f" The cities with the most are {joined}, with {best} each.")
+        qa = (f"{k} active CSLB D-28 licenses with a business address in {E(c)} County were issued in {yr}, out of {n} active "
+              f"D-28 license holders in the county, as of the CSLB list downloaded {FETCHED}. A new license is not a red flag by itself, "
+              "but check reviews and get a written estimate.")
+        faqs = [
+            {"q": f"How many new garage door contractor licenses were issued in {c} County in {yr}?",
+             "a": (f"{k} of the {n} active D-28 licenses with a business address in {E(c)} County have an issue date in {yr}, "
+                   f"according to CSLB data downloaded {FETCHED}.{top_txt} {confirm}")},
+            {"q": "Is a newly licensed garage door company a red flag?",
+             "a": ("Not by itself. A new license means you cannot rely on a long track record under that license, so check reviews, "
+                   "confirm the license is current and includes D-28, ask about workers' comp, and get an itemized written estimate.")},
+            {"q": "How do I check a new garage door company's license?",
+             "a": (f'Ask for the license number, then look it up on <a href="{CSLB_CHECK}">CSLB Instant License Check</a>. Confirm the '
+                   "business name matches, the status is current, and the classifications include D-28. See "
+                   '<a href="/how-to-check-a-garage-door-contractor-license/">how to check a license in 60 seconds</a>.')},
+            source_faq,
+        ]
+    elif q["report"] == "longest_licensed":
+        k = len(sel)
+        first, last = sel[0], sel[-1]
+        qa = (f"The longest-licensed active CSLB D-28 license holder in {E(c)} County is {E(first['business_name'])} "
+              f"({E(first['city'])}), with a license issued {E(first['issue_date'])}. This list shows the {k} active D-28 license "
+              f"holders with the earliest issue dates, running through {E(last['issue_date'])}, as of the CSLB list downloaded {FETCHED}. "
+              "Longevity is one trust signal, not a guarantee.")
+        faqs = [
+            {"q": f"Which garage door company in {c} County has been licensed the longest?",
+             "a": (f"{E(first['business_name'])} in {E(first['city'])}, whose CSLB license was issued {E(first['issue_date'])}, "
+                   f"according to CSLB data downloaded {FETCHED}. {confirm}")},
+            {"q": f"What issue dates does this list of {k} longest-licensed companies cover?",
+             "a": (f"The {k} earliest issue dates among active D-28 license holders in {E(c)} County run from {E(first['issue_date'])} "
+                   f"to {E(last['issue_date'])}, out of {len(rows)} active D-28 license holders in the county.")},
+            {"q": "Does a long-held license guarantee good work?",
+             "a": ("No. Longevity is one trust signal, not a guarantee of fair pricing or quality. Check the license status, bond, and "
+                   "workers' comp on CSLB, and get a written estimate before work starts.")},
+            source_faq,
+        ]
+    else:
+        raise ValueError(q["report"])
+    return qa, faqs
+
 def build_report(q):
     c = q["county"]; rows = [r for city in by_county[c].values() for r in city]; path = f'/reports/{q["slug"]}/'
     if q["report"] == "wc_insured":
@@ -455,10 +550,278 @@ def build_report(q):
         h1 = f"Longest-licensed garage door companies in {c} County"
         intro = f"The {len(sel)} active D-28 license holders in {c} County with the earliest license issue dates on CSLB's list. Longevity is one trust signal, not a guarantee."
     else: raise ValueError(q["report"])
-    body = f'<h1>{E(h1)}</h1>{data_updated_html(FETCHED)}<p class="lede">{E(intro)}</p>{CAVEAT}{FEATURED}' + "".join(company_card(r) for r in sel) + lead_form()
+    qa, faqs = report_extras(q, c, rows, sel)
+    body = f'<h1>{E(h1)}</h1>{quick_answer_html(qa)}{data_updated_html(FETCHED)}<p class="lede">{E(intro)}</p>{CAVEAT}{FEATURED}' + "".join(company_card(r) for r in sel) + render_faq(faqs) + lead_form()
     body += f'<h2>Sources</h2><ol class="sources"><li><a href="{CSLB_LIST}">CSLB Public Data Portal, List by Classification and County (C-61/D-28), downloaded {FETCHED}</a></li><li><a href="https://cslb.ca.gov/consumers/hire_a_contractor/finding_the_right_contractor.aspx">CSLB: finding the right licensed contractor</a></li></ol>'
-    page(path, f"{h1} | {BRAND}", intro[:155], body, [company_schema(sel, h1)], [("Home", "/"), ("Reports", "/garage-door-repair/"), (h1, path)], lastmod=FETCHED)
+    art = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": h1,
+        "description": intro,
+        "datePublished": report_published(q),
+        "dateModified": FETCHED,
+        "mainEntityOfPage": {"@type": "WebPage", "@id": BASE + path},
+        "author": {"@type": "Organization", "name": BRAND, "url": BASE + "/"},
+        "publisher": {"@type": "Organization", "name": BRAND, "url": BASE + "/"},
+        "citation": [CSLB_LIST],
+    }
+    page(path, f"{h1} | {BRAND}", intro[:155], body, [art, faq_schema(faqs), company_schema(sel, h1)], [("Home", "/"), ("Reports", "/garage-door-repair/"), (h1, path)], lastmod=FETCHED, og_type="article")
     return path, h1
+
+# ---------- license + quote checker tool ----------
+CHECK_PATH = "/check/"
+CHECK_DATA = "/assets/licenses-lookup.json"
+
+def check_tool_cta():
+    return (
+        '<div class="note tool-cta"><strong>Got a quote?</strong> '
+        f'<a href="{CHECK_PATH}">Look up the company\'s CSLB D-28 license and compare your quote with published price ranges</a> '
+        "with our free checker.</div>"
+    )
+
+def write_license_lookup():
+    """Compact JSON of every active SoCal D-28 license, regenerated on each build so weekly CSLB refreshes flow through.
+    Street addresses are deliberately left out, matching the listing pages."""
+    rows = []
+    for r in sorted(LIC, key=lambda r: (r["business_name"], r["license_number"])):
+        if r["status"].upper() != "CLEAR":
+            continue
+        c, city = r["county"], r["city"]
+        if city_live(c, city):
+            local = city_path(c, city)
+        elif c in live_counties:
+            local = county_path(c)
+        else:
+            local = "/garage-door-repair/"
+        bond = r["bond_surety"].title() if r["bond_surety"] else "No bond surety listed"
+        if r.get("bond_cancelled"):
+            bond += f" (bond cancellation date on file: {r['bond_cancelled']})"
+        wc = r["workers_comp_type"] or "Not listed"
+        if wc.startswith("Workers' Compensation") and r.get("workers_comp_insurer"):
+            wc += f" ({r['workers_comp_insurer'].title()})"
+        if r.get("workers_comp_cancelled"):
+            wc += f" (cancellation date on file: {r['workers_comp_cancelled']})"
+        ph, _ = fmt_phone(r["phone"])
+        rows.append({
+            "l": r["license_number"], "n": r["business_name"], "c": city, "z": r["zip"], "k": c,
+            "p": ph, "cl": r["classifications"], "i": r["issue_date"], "e": r["expiration_date"],
+            "b": bond, "w": wc, "u": u(local),
+        })
+    payload = {"fetched": FETCHED, "count": len(rows), "source": CSLB_LIST, "rows": rows}
+    (OUT / "assets" / "licenses-lookup.json").write_text(json.dumps(payload, separators=(",", ":"), ensure_ascii=True))
+    return len(rows)
+
+QUOTE_JOBS = [
+    {"id": "spring-any", "label": "Spring replacement (spring type not sure)", "guide": "/garage-door-spring-replacement-cost/", "guide_label": "Spring replacement cost guide",
+     "ranges": [
+        ["Angi national (updated Oct 30, 2026)", "$150\u2013$350", 150, 350, "Most homeowners pay; average $250"],
+        ["HomeAdvisor (updated Jun 17, 2026)", "$150\u2013$350", 150, 350, "Normal range; average $250; wider spread $75\u2013$500"],
+        ["This Old House (updated Mar 10, 2026)", "$300\u2013$540", 300, 540, "Installed, usually a complete set; average $420"],
+        ["Fixr (updated Jan 31, 2025)", "$120\u2013$350", 120, 350, "Springs or coils"],
+        ["Yelp cost page (Nov 2026)", "$119\u2013$279", 119, 279, "Typical $200; parts and labor"],
+        ["Angi Los Angeles (updated Jul 9, 2026)", "$170\u2013$398", 170, 398, "Most jobs; average $284; modeled from national figures"],
+     ]},
+    {"id": "spring-torsion-one", "label": "Spring replacement: one torsion spring", "guide": "/garage-door-spring-replacement-cost/", "guide_label": "Spring replacement cost guide",
+     "ranges": [
+        ["Angi national (updated Oct 30, 2026)", "$75\u2013$150", 75, 150, "Torsion, type table"],
+        ["Angi Los Angeles (updated Jul 9, 2026)", "$85\u2013$175", 85, 175, "Torsion"],
+        ["HomeAdvisor (updated Jun 17, 2026)", "$75\u2013$150", 75, 150, "Per spring, including materials and labor"],
+     ],
+     "note": "Yelp lists new torsion springs at $30\u2013$70 apiece, with labor generally $75\u2013$125 for a single torsion spring. HomeGuide and This Old House do not publish a one-spring torsion price."},
+    {"id": "spring-torsion-both", "label": "Spring replacement: both torsion springs (one door)", "guide": "/garage-door-spring-replacement-cost/", "guide_label": "Spring replacement cost guide",
+     "ranges": [
+        ["HomeGuide (page dated Oct 27, 2025)", "$150\u2013$350", 150, 350, "Torsion spring replacement, materials and labor"],
+        ["HomeAdvisor (updated Jun 17, 2026)", "$150\u2013$350", 150, 350, "One door with two springs"],
+        ["This Old House (updated Mar 10, 2026)", "$350\u2013$540", 350, 540, "Installed, usually for the pair"],
+        ["Fixr (updated Jan 31, 2025)", "$200\u2013$350", 200, 350, "Torsion; coils virtually always replaced as a pair"],
+        ["Angi Los Angeles (updated Jul 9, 2026)", "$175\u2013$400", 175, 400, "One-door jobs"],
+     ]},
+    {"id": "spring-extension-one", "label": "Spring replacement: one extension spring", "guide": "/garage-door-spring-replacement-cost/", "guide_label": "Spring replacement cost guide",
+     "ranges": [
+        ["Angi national (updated Oct 30, 2026)", "$50\u2013$100", 50, 100, "Extension"],
+        ["Angi Los Angeles (updated Jul 9, 2026)", "$55\u2013$125", 55, 125, "Extension, per spring"],
+        ["HomeAdvisor (updated Jun 17, 2026)", "$50\u2013$100", 50, 100, "Per spring, including materials and labor"],
+     ]},
+    {"id": "spring-extension-both", "label": "Spring replacement: both extension springs (one door)", "guide": "/garage-door-spring-replacement-cost/", "guide_label": "Spring replacement cost guide",
+     "ranges": [
+        ["HomeGuide (page dated Oct 27, 2025)", "$120\u2013$200", 120, 200, "Extension spring replacement, materials and labor"],
+        ["This Old House (updated Mar 10, 2026)", "$300\u2013$400", 300, 400, "Installed, usually for the pair"],
+        ["Fixr (updated Jan 31, 2025)", "$120\u2013$250", 120, 250, "Extension; coils virtually always replaced as a pair"],
+     ],
+     "note": "Yelp lists a pair of new extension springs at about $40\u2013$80, with labor typically $130\u2013$160."},
+    {"id": "opener", "label": "Garage door opener replacement / installation", "guide": "/garage-door-opener-replacement-cost/", "guide_label": "Opener installation and replacement cost guide",
+     "ranges": [
+        ["Angi national (updated Oct 20, 2026)", "$218\u2013$540", 218, 540, "Most pay; average $379; installed"],
+        ["HomeAdvisor (updated Jun 20, 2026)", "$218\u2013$540", 218, 540, "Normal range; average $379; installed"],
+        ["HomeGuide (page dated Jul 10, 2025)", "$300\u2013$900", 300, 900, "Installed; average $600"],
+        ["Fixr (updated Jan 31, 2025)", "$300\u2013$600", 300, 600, "Average $480 for a 3/4 HP belt-drive unit"],
+        ["This Old House repair table (updated Mar 10, 2026)", "$430\u2013$730", 430, 730, "Opener replacement"],
+        ["Angi Los Angeles (updated Aug 1, 2026)", "$270\u2013$1,000", 270, 1000, "Installed, by opener type"],
+     ]},
+    {"id": "cable", "label": "Garage door cable repair", "guide": "/garage-door-cable-repair-cost/", "guide_label": "Cable repair cost guide",
+     "ranges": [
+        ["Angi (updated Oct 9, 2026)", "$100\u2013$350", 100, 350, "Most pay; average $225; full range $75\u2013$650"],
+        ["Yelp cost page (Dec 2026)", "$79\u2013$245", 79, 245, "Typical $139"],
+        ["HomeGuide (page dated Oct 8, 2025)", "$150\u2013$350", 150, 350, "Overall"],
+        ["Fixr (updated Jan 31, 2025)", "$100\u2013$200", 100, 200, "Cable replacement"],
+        ["This Old House (updated Mar 10, 2026)", "$170\u2013$320", 170, 320, "Repair-cost table"],
+        ["HomeAdvisor (updated Jun 17, 2026)", "$75\u2013$200", 75, 200, "Listed on its spring-repair guide"],
+     ],
+     "note": "No source we checked publishes a cable-specific Los Angeles, Orange County, or San Diego County price."},
+    {"id": "new-door", "label": "New garage door installation", "guide": "/new-garage-door-installation-cost/", "guide_label": "New garage door installation cost guide",
+     "ranges": [
+        ["Angi national (Sep 21, 2026) / HomeAdvisor (Jun 17, 2026)", "$755\u2013$1,708", 755, 1708, "Most jobs; average $1,231"],
+        ["This Old House (Mar 13, 2026)", "$1,151\u2013$1,869", 1151, 1869, "Most homeowners; about $1,400 average"],
+        ["HomeGuide (Jul 10, 2025)", "$700\u2013$3,500", 700, 3500, "Overall; single door $700\u2013$2,700, double door $1,000\u2013$3,500"],
+        ["Fixr (Jan 31, 2025)", "$700\u2013$2,000", 700, 2000, "Average $993 for a sectional steel door"],
+        ["Yelp cost page", "$224\u2013$1,150", 224, 1150, "Typical $695 on its summary bar"],
+        ["Angi Los Angeles (Aug 4, 2026)", "$828\u2013$1,692", 828, 1692, "Average $1,260"],
+     ]},
+    {"id": "tune-up", "label": "Garage door tune-up", "guide": "/garage-door-tune-up-cost/", "guide_label": "Tune-up cost guide",
+     "ranges": [
+        ["This Old House (updated Mar 10, 2026)", "$120\u2013$240", 120, 240, "Tune-up; national, Homewyse data"],
+     ],
+     "note": "ABC7 reported in September 2026 that a Woodland Hills homeowner answered a $97 tune-up text ad and said she ended up paying about $4,000."},
+]
+
+CHECK_JS = r"""
+(function(){
+var tabs=[].slice.call(document.querySelectorAll('.tabs [role=tab]'));
+function sel(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on?'true':'false');document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});}
+tabs.forEach(function(t){t.addEventListener('click',function(){sel(t)});});
+if(location.hash==='#quote'){var q=document.getElementById('tab-quote');if(q)sel(q);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+var DATA=null, loading=null;
+function load(){if(DATA)return Promise.resolve(DATA);if(!loading){loading=fetch(DATA_URL).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(j){DATA=j;return j;});}return loading;}
+var form=document.getElementById('lic-form'), out=document.getElementById('lic-results'), inp=document.getElementById('lic-q');
+function norm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
+function render(q){
+  var nq=norm(q), digits=q.replace(/\D/g,'');
+  if(!nq){out.innerHTML='<p class="meta">Enter a company name, license number, city, or county.</p>';return;}
+  load().then(function(d){
+    var terms=nq.split(' '), res=[];
+    d.rows.forEach(function(r){
+      var hit=false;
+      if(digits.length>=4 && r.l.indexOf(digits)===0) hit=true;
+      else {var hay=norm(r.n+' '+r.c+' '+r.k+' county '+r.z);hit=terms.every(function(t){return hay.indexOf(t)!==-1;});}
+      if(hit)res.push(r);
+    });
+    var html='<p class="meta">'+res.length+' match'+(res.length===1?'':'es')+' in the '+d.count+' active D-28 licenses on CSLB\'s SoCal lists (downloaded '+esc(d.fetched)+').'+(res.length>50?' Showing the first 50; add words to narrow the search.':'')+'</p>';
+    if(!res.length){html+='<div class="note">No match in our list of active Southern California D-28 licenses. That does not by itself prove a company is unlicensed: it may be expired or suspended, based outside Los Angeles, Orange, Ventura, Riverside, San Bernardino and San Diego counties, or hold a different license classification. Check the license number directly on <a ' + 'href=' + '"' + CSLB_CHECK_URL + '"' + ' rel="noopener">CSLB Instant License Check</a>.</div>';}
+    res.slice(0,50).forEach(function(r){
+      html+='<div class="card"><h3>'+esc(r.n)+'</h3><div class="meta">CSLB license #'+esc(r.l)+' &middot; '+esc(r.cl)+'<br>'+esc(r.c)+', CA '+esc(r.z)+' &middot; '+esc(r.k)+' County'+(r.p?' &middot; '+esc(r.p):'')+'</div>'
+        +'<span class="tag ok">Status on list: Clear (active)</span>'+(r.i?'<span class="tag">Issued '+esc(r.i)+'</span>':'')+'<span class="tag">Expires '+esc(r.e)+'</span>'
+        +'<span class="tag">Bond: '+esc(r.b)+'</span><span class="tag'+(r.w.indexOf("Workers' Compensation Insurance")===0?' ok':'')+'">Workers\' comp: '+esc(r.w)+'</span>'
+        +'<p class="meta"><a ' + 'href=' + '"' + CSLB_CHECK_URL + '"' + ' rel="noopener">Confirm license #'+esc(r.l)+' on CSLB Instant License Check</a> &middot; <a ' + 'href=' + '"' + esc(r.u) + '">CaliDoorCheck listings for '+esc(r.c)+'</a></p></div>';
+    });
+    out.innerHTML=html;
+  }).catch(function(){out.innerHTML='<div class="note">The license list could not be loaded. Check the license on <a ' + 'href=' + '"' + CSLB_CHECK_URL + '"' + ' rel="noopener">CSLB Instant License Check</a>.</div>';});
+}
+if(form){form.addEventListener('submit',function(e){e.preventDefault();render(inp.value);});
+  var t=null;inp.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){render(inp.value);},200);});
+  var pre=new URLSearchParams(location.search).get('license')||new URLSearchParams(location.search).get('name');
+  if(pre){inp.value=pre;render(pre);}
+  inp.addEventListener('focus',function(){load().catch(function(){});},{once:true});
+}
+var qf=document.getElementById('quote-form'), qout=document.getElementById('quote-result'), jobSel=document.getElementById('quote-job'), amt=document.getElementById('quote-amt');
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function checkQuote(){
+  var job=JOBS.filter(function(j){return j.id===jobSel.value;})[0];
+  var v=parseFloat(String(amt.value).replace(/[^0-9.]/g,''));
+  if(!job){qout.innerHTML='<p class="meta">Choose a job type.</p>';return;}
+  if(!(v>0)){qout.innerHTML='<p class="meta">Enter the quoted amount in dollars.</p>';return;}
+  var lo=Math.min.apply(null,job.ranges.map(function(r){return r[2];})), hi=Math.max.apply(null,job.ranges.map(function(r){return r[3];}));
+  var guide='<a ' + 'href=' + '"' + job.guide + '">'+esc(job.guide_label)+'</a>';
+  var h, cls;
+  if(v<lo){cls='warn';h='<strong>Below the published ranges.</strong> '+money(v)+' is below the lowest published low end ('+money(lo)+') for this job. A low advertised price is not always a problem, but it can be a loss-leader: confirm in writing exactly what the price includes before anyone starts work, and be cautious if the price grows once the technician is there.';}
+  else if(v>hi){cls='warn';h='<strong>Above the published ranges.</strong> '+money(v)+' is above the highest published high end ('+money(hi)+') for this job. There can be legitimate reasons (a heavier or larger door, extra parts, emergency service), so ask for an itemized written estimate that explains the difference, and get a second written estimate before agreeing.';}
+  else{cls='ok';h='<strong>Within the published ranges.</strong> '+money(v)+' falls between the lowest published low end ('+money(lo)+') and the highest published high end ('+money(hi)+') for this job. Still check the license and get the price itemized in writing.';}
+  var rows=job.ranges.map(function(r){var pos=v<r[2]?'Below':(v>r[3]?'Above':'Within');return '<tr><td>'+esc(r[0])+'</td><td>'+r[1]+'</td><td>'+esc(r[4])+'</td><td>'+pos+'</td></tr>';}).join('');
+  qout.innerHTML='<div class="result '+cls+'" role="status"><p>'+h+'</p></div>'
+   +'<table><tr><th>Source</th><th>Published range</th><th>Notes</th><th>Your quote</th></tr>'+rows+'</table>'
+   +(job.note?'<p class="meta">'+esc(job.note)+'</p>':'')
+   +'<p class="meta">Sources and dates are as cited on our '+guide+'. Published ranges are not bids and not a guarantee of what a Southern California company will charge.</p>'
+   +'<h3>Before you agree to any price</h3><ul><li><a href="/how-to-check-a-garage-door-contractor-license/">Check the contractor\'s CSLB license</a> (use the license lookup on this page).</li><li>Get an <a href="/written-estimate-checklist/">itemized written estimate</a> before work starts.</li><li>Know <a href="/garage-door-repair-scams/">how the garage door scam works</a>.</li><li>For anything large, get a second written estimate.</li></ul>';
+}
+if(qf){qf.addEventListener('submit',function(e){e.preventDefault();checkQuote();});}
+})();
+"""
+
+def build_check():
+    n_all = sum(len(v) for c in by_county.values() for v in c.values())
+    counties = ", ".join(CFG["counties"])
+    h1 = "Check a contractor and see if your quote is fair"
+    desc = (f"Free tool: look up any of the {n_all} active CSLB D-28 garage door licenses in Southern California by company, license number, city or county, "
+            "and compare a repair quote with published price ranges.")
+    qa = (f"Search {n_all} active CSLB D-28 licenses with business addresses in {counties} counties (CSLB data downloaded {FETCHED}) by company name, "
+          "license number, city or county, then enter a quote to see whether it falls below, within, or above the price ranges published on our sourced cost guides. "
+          "Always confirm the license on CSLB Instant License Check before hiring.")
+    faqs = [
+        {"q": "How do I check if a garage door company is licensed in California?",
+         "a": (f"Ask for the contractor license number, search it in the license lookup on this page, and confirm it on "
+               f'<a href="{CSLB_CHECK}">CSLB Instant License Check</a>. Garage door work is typically done under classification D-28 (Doors, Gates &amp; Activating Devices). '
+               'See <a href="/how-to-check-a-garage-door-contractor-license/">how to check a license in 60 seconds</a>.')},
+        {"q": "What does it mean if a company is not in the license lookup?",
+         "a": (f"The lookup covers the {n_all} active (status Clear) D-28 licenses on CSLB's lists for {counties} counties, downloaded {FETCHED}. "
+               "A company that is not found may be expired or suspended, based outside those six counties, or licensed under a different classification. "
+               f'Check the license number on <a href="{CSLB_CHECK}">CSLB Instant License Check</a> before deciding.')},
+        {"q": "How does the quote checker decide if a quote is fair?",
+         "a": ("It compares your amount with the price ranges published on our cost guides. If the quote is below the lowest published low end for that job, it is marked below the published ranges; "
+               "if it is above the highest published high end, it is marked above; otherwise it is within. Each source's own range is shown next to your quote. "
+               "These are published ranges, not bids.")},
+        {"q": "Where do the price ranges come from?",
+         "a": ('From the sources cited on our <a href="/garage-door-spring-replacement-cost/">spring replacement</a>, <a href="/garage-door-opener-replacement-cost/">opener</a>, '
+               '<a href="/garage-door-cable-repair-cost/">cable repair</a>, <a href="/new-garage-door-installation-cost/">new garage door installation</a>, and '
+               '<a href="/garage-door-tune-up-cost/">tune-up</a> cost guides, including Angi, HomeAdvisor, HomeGuide, Fixr, This Old House, and Yelp. Most figures are national; Los Angeles figures are labeled.')},
+        {"q": "Is this tool free, and does it send my information anywhere?",
+         "a": "Yes, it is free. The lookup and quote comparison run in your browser using a static list of CSLB license data. Nothing you type is submitted to us."},
+    ]
+    opts = "".join(f'<option value="{j["id"]}">{E(j["label"])}</option>' for j in QUOTE_JOBS)
+    body = f"""<h1>{h1}</h1>{quick_answer_html(qa)}{data_updated_html(FETCHED)}
+<div class="tabs" role="tablist" aria-label="Checker tools">
+<button type="button" role="tab" id="tab-license" aria-controls="panel-license" aria-selected="true">CSLB license lookup</button>
+<button type="button" role="tab" id="tab-quote" aria-controls="panel-quote" aria-selected="false">Is this quote fair?</button>
+</div>
+<section id="panel-license" role="tabpanel" aria-labelledby="tab-license">
+<h2>CSLB D-28 license lookup</h2>
+<p>Search {n_all} active D-28 license holders with business addresses in {counties} counties. Search by company name, license number, city, or county.</p>
+<form id="lic-form" class="tool" role="search"><label for="lic-q">Company name, license number, city, or county</label>
+<div class="tool-row"><input id="lic-q" name="q" type="search" autocomplete="off" placeholder="e.g. 1044684, Pasadena, or Orange County"><button class="btn" type="submit">Search</button></div></form>
+<div id="lic-results" aria-live="polite"></div>
+<div class="note">Not in the list? A company missing from our active SoCal D-28 list may be unlicensed, expired or suspended, based outside the six counties, or licensed under a different classification. Check it directly on <a href="{CSLB_CHECK}">CSLB Instant License Check</a>. Licenses change daily, so confirm there before hiring.</div>
+</section>
+<section id="panel-quote" role="tabpanel" aria-labelledby="tab-quote" hidden>
+<h2>Is this quote fair?</h2>
+<p>Choose the job and enter the quoted total. We compare it with the price ranges published on our cost guides and show each source.</p>
+<form id="quote-form" class="tool"><label for="quote-job">Job type</label><select id="quote-job"><option value="">Choose a job…</option>{opts}</select>
+<label for="quote-amt">Quoted amount (USD)</label><div class="tool-row"><input id="quote-amt" inputmode="decimal" placeholder="e.g. 350"><button class="btn" type="submit">Check quote</button></div></form>
+<div id="quote-result" aria-live="polite"></div>
+</section>
+<noscript><p class="note">This checker needs JavaScript. Without it, use <a href="{CSLB_CHECK}">CSLB Instant License Check</a> and our <a href="/garage-door-spring-replacement-cost/">cost guides</a>.</p></noscript>
+{render_faq(faqs)}
+<h2>Sources</h2><ol class="sources"><li><a href="{CSLB_LIST}">CSLB Public Data Portal, List by Classification and County (C-61/D-28), downloaded {FETCHED}</a></li>
+{"".join(f'<li><a href="{g}">{E(l)}</a> (published price ranges and their sources)</li>' for g, l in COST_GUIDES + [("/garage-door-tune-up-cost/", "Tune-up cost")])}</ol>"""
+    jobs_js = json.dumps([dict(j, guide=u(j["guide"])) for j in QUOTE_JOBS], separators=(",", ":"), ensure_ascii=True).replace("</", "<\\/")
+    # The replacement above would corrupt the JS comparison; build links explicitly instead.
+    script = ("<script>var DATA_URL=" + json.dumps(u(CHECK_DATA)) + ";var CSLB_CHECK_URL=" + json.dumps(CSLB_CHECK) + ";var JOBS=" + jobs_js + ";"
+              + CHECK_JS + "</script>")
+    art = {
+        "@context": "https://schema.org", "@type": "Article", "headline": h1, "description": desc,
+        "datePublished": "2026-12-26", "dateModified": FETCHED,
+        "mainEntityOfPage": {"@type": "WebPage", "@id": BASE + CHECK_PATH},
+        "author": {"@type": "Organization", "name": BRAND, "url": BASE + "/"},
+        "publisher": {"@type": "Organization", "name": BRAND, "url": BASE + "/"},
+        "citation": [CSLB_LIST] + [BASE + g for g, _ in COST_GUIDES],
+    }
+    app = {
+        "@context": "https://schema.org", "@type": "WebApplication", "name": f"{BRAND} contractor license and quote checker",
+        "url": BASE + CHECK_PATH, "description": desc, "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": True,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "publisher": {"@type": "Organization", "name": BRAND, "url": BASE + "/"},
+    }
+    page(CHECK_PATH, f"Check a Garage Door Contractor License & Quote (Free SoCal Tool) | {BRAND}", desc, body + script,
+         [art, app, faq_schema(faqs)], [("Home", "/"), ("License & quote checker", CHECK_PATH)], FETCHED, og_type="article")
 
 def organization_schema():
     return {
@@ -512,6 +875,7 @@ def write_llms_txt(guides):
         f"- [Home]({BASE}/): Search licensed garage door companies by city or ZIP.",
         f"- [All cities]({BASE}/garage-door-repair/): Directory index for Southern California.",
         f"- [About]({BASE}/about/): Data source, methodology, and what we don't do.",
+        f"- [License and quote checker]({BASE}{CHECK_PATH}): Free tool to look up active SoCal CSLB D-28 licenses by company, license number, city, or county, and compare a quote with published price ranges.",
     ]
     for c in live_counties:
         n = sum(len(v) for v in by_county[c].values())
@@ -574,6 +938,8 @@ def build():
         css_path.write_text(minify_css(css_path.read_text()))
     for name in ("favicon.ico", "apple-touch-icon.png", "site.webmanifest"):
         shutil.copy(ROOT / "assets" / name, OUT / name)
+    write_license_lookup()
+    build_check()
     extra_links = []
     for g in core_guides + pub_guides: build_guide(g)
     for c in live_counties:
@@ -625,6 +991,7 @@ def build():
 {data_updated_html(FETCHED)}
 <div class="note">ABC7 reported in Sept 2026 that a $97 garage door tune-up ad turned into a ~$4,000 bill for a Woodland Hills homeowner. <a href="/garage-door-repair-scams/">See how the scam works</a>.</div>
 <h2>Three checks before you call</h2><ol><li><strong>Ask for the license number</strong> — California requires it on every contractor ad. <a href="/how-to-check-a-garage-door-contractor-license/">Check it in 60 seconds.</a></li><li><strong>Know the fair range</strong> — published sources put <a href="/garage-door-spring-replacement-cost/">spring replacement</a> in the low hundreds of dollars for most jobs. See also <a href="/garage-door-opener-replacement-cost/">opener installation</a>, <a href="/garage-door-cable-repair-cost/">cable repair</a>, and <a href="/new-garage-door-installation-cost/">new garage door</a> costs.</li><li><strong>Get it in writing</strong> before work starts.</li></ol>
+<p class="tool-home"><a class="btn" href="/check/">Check a contractor &amp; your quote</a> Look up a CSLB D-28 license and compare a quote with published price ranges.</p>
 <h2>Popular Los Angeles County cities</h2><ul class="grid">{''.join(f'<li><a href="{city_path(CFG["core_county"],x)}">{E(x)}</a> ({len(core[x])})</li>' for x in top)}</ul>
 <p><a href="/garage-door-repair/">All cities →</a></p>
 {FEATURED}<h2>Guides</h2><ul>{guides_html}</ul>{lead_form()}

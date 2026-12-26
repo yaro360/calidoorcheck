@@ -85,3 +85,19 @@ html{overflow-x:hidden}
   .hero-photo{padding-top:40px;padding-bottom:48px}
   .search .btn{flex-shrink:0;padding:12px 14px}
 }
+
+/* License & quote checker */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px}
+.tabs [role=tab]{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:10px 16px;font-size:15px;font-weight:600;cursor:pointer}
+.tabs [role=tab][aria-selected=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+form.tool{display:grid;gap:8px;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg);margin:12px 0}
+form.tool label{font-size:14px;font-weight:600}
+form.tool input,form.tool select{width:100%;padding:12px;border:1px solid #b9c6cf;border-radius:8px;font-size:16px;background:#fff}
+.tool-row{display:flex;gap:8px}.tool-row input{flex:1;min-width:0}.tool-row .btn{flex-shrink:0}
+.result{border-radius:10px;padding:12px 16px;margin:14px 0}
+.result p{margin:0}
+.result.ok{background:var(--brand2);border-left:4px solid var(--brand)}
+.result.warn{background:var(--warnbg);border-left:4px solid #f0a020}
+.tool-cta{margin:16px 0}
+.tool-home{margin:12px 0 20px}
+#panel-quote table,#panel-license table{display:block;overflow-x:auto}
