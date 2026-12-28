@@ -310,6 +310,57 @@ def company_schema(rows, name):
         items.append({"@type": "ListItem", "position": i + 1, "item": b})
     return {"@context": "https://schema.org", "@type": "ItemList", "name": name, "numberOfItems": len(rows), "itemListElement": items}
 
+def _issue_key(r):
+    m, d, y = (r.get("issue_date") or "//").split("/")[:3]
+    return (y or "9999") + m + d
+
+def local_snapshot_html(rows, place, county=None):
+    """Local CSLB snapshot for a county hub or city page, computed only from data/licenses.json rows."""
+    n = len(rows)
+    wc_on = sum(1 for r in rows if (r.get("workers_comp_type") or "").startswith("Workers' Compensation"))
+    exempt = sum(1 for r in rows if r.get("workers_comp_type") == "Exempt")
+    pct = round(100 * wc_on / n) if n else 0
+    if n == 1:
+        wc_txt = ("Yes: the only active license here shows a workers' compensation insurance policy on file (1 of 1)"
+                  if wc_on else "No: the only active license here does not show a workers' compensation insurance policy on file (0 of 1)")
+    else:
+        wc_txt = f"{wc_on} of {n} ({pct}%)"
+    if exempt:
+        wc_txt += f" &middot; {exempt} marked exempt (no employees declared)"
+    dated = sorted([r for r in rows if r.get("issue_date")], key=_issue_key)
+    if dated:
+        first = _issue_key(dated[0])
+        tops = [r for r in dated if _issue_key(r) == first]
+        parts = []
+        for r in tops:
+            where = f" ({E(r['city'])})" if not county else ""
+            parts.append(f"{E(r['business_name'])}{where}")
+        names = parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
+        longest = f"{names} &middot; license issued {E(dated[0]['issue_date'])}"
+    else:
+        longest = "No issue date is listed in the CSLB data."
+    where_txt = f"in {E(place)} County" if not county else f"in {E(place)}, {E(county)} County"
+    return (
+        f'<section class="snapshot" aria-labelledby="cslb-snapshot"><h2 id="cslb-snapshot">Local CSLB snapshot: {E(place)}{" County" if not county else ""}</h2>'
+        '<dl>'
+        f'<dt>Active D-28 {"license" if n == 1 else "licenses"}</dt><dd>{n} with a business address of record {where_txt}</dd>'
+        f"<dt>Workers' comp policy on file</dt><dd>{wc_txt}</dd>"
+        f'<dt>Longest-licensed active company</dt><dd>{longest}</dd>'
+        '</dl>'
+        f'<p class="meta">Computed from the CSLB public C-61/D-28 list downloaded {FETCHED}. Longevity is one trust signal, not a guarantee. '
+        f'<a href="{CSLB_CHECK}">Confirm any license on CSLB</a>.</p></section>'
+    )
+
+def local_tools_html(place):
+    """Prominent links from county and city pages to the checker and the core cost guides."""
+    guides = "".join(f'<li><a href="{href}">{E(label)}</a></li>' for href, label in COST_GUIDES)
+    return (
+        f'<div class="local-tools"><p><strong>Hiring in {E(place)}?</strong> '
+        f'<a href="{CHECK_PATH}">Check a contractor\'s CSLB license and compare your quote with published price ranges</a> '
+        'with the free License &amp; Quote Checker.</p>'
+        f'<ul class="guide-links">{guides}</ul></div>'
+    )
+
 CAVEAT = f"""<div class="note">Listed: contractors holding a <strong>CSLB D-28 (Doors, Gates &amp; Activating Devices)</strong> license whose business address of record is in this area, from CSLB's public list of currently renewed licenses (downloaded {FETCHED}). The address is not a service area, D-28 also covers gates and other doors, and a license doesn't guarantee fair pricing. <a href="/how-to-check-a-garage-door-contractor-license/">Re-check the license</a> and get a written estimate.</div>"""
 
 def city_faqs(c, city, rows):
@@ -377,9 +428,11 @@ def build_city(c, city):
     body = f"""<h1>Licensed garage door companies in {E(city)}, CA</h1>
 {qa}{data_updated_html(FETCHED)}
 <p class="lede">{n} {'company holds' if n == 1 else 'companies hold'} an active CSLB D-28 license with a business address in {E(city)} ({E(c)} County). Verify before you call.</p>
+{local_snapshot_html(rows, city, c)}
+{local_tools_html(city)}
 {CAVEAT}{FEATURED}
 <h2>{E(city)} D-28 license holders</h2>{''.join(company_card(r) for r in rows)}
-<h2>Before you call</h2><ul><li><a href="/how-to-check-a-garage-door-contractor-license/">How to check a license in 60 seconds</a></li><li><a href="/garage-door-spring-replacement-cost/">Spring replacement cost</a></li><li><a href="/garage-door-opener-replacement-cost/">Opener installation and replacement cost</a></li><li><a href="/garage-door-cable-repair-cost/">Cable repair cost</a></li><li><a href="/new-garage-door-installation-cost/">New garage door installation cost</a></li><li><a href="/garage-door-repair-scams/">How the garage door scam works</a></li></ul>
+<h2>Before you call</h2><ul><li><a href="/check/">License &amp; Quote Checker: look up a license and check a quote</a></li><li><a href="/how-to-check-a-garage-door-contractor-license/">How to check a license in 60 seconds</a></li><li><a href="/garage-door-spring-replacement-cost/">Spring replacement cost</a></li><li><a href="/garage-door-opener-replacement-cost/">Opener installation and replacement cost</a></li><li><a href="/garage-door-cable-repair-cost/">Cable repair cost</a></li><li><a href="/new-garage-door-installation-cost/">New garage door installation cost</a></li><li><a href="/garage-door-repair-scams/">How the garage door scam works</a></li></ul>
 {render_faq(faqs)}
 {lead_form(city)}
 {('<h2>Nearby in ' + E(c) + ' County</h2><ul class="grid">' + ''.join(f'<li><a href="{city_path(c,x)}">{E(x)}</a> ({len(by_county[c][x])})</li>' for x in others) + '</ul>') if others else ''}"""
@@ -395,7 +448,10 @@ def build_county(c):
     def link(x): return f'<a href="{city_path(c,x)}">{E(x)}</a>' if city_live(c, x) else E(x)
     body = f"""<h1>Licensed garage door companies in {E(c)} County</h1>
 {data_updated_html(FETCHED)}
-<p class="lede">{n} contractors with an active CSLB D-28 license list a business address in {E(c)} County, across {len(cities)} cities.</p>{CAVEAT}{FEATURED}
+<p class="lede">{n} contractors with an active CSLB D-28 license list a business address in {E(c)} County, across {len(cities)} cities.</p>
+{local_snapshot_html([r for v in cities.values() for r in v], c)}
+{local_tools_html(c + " County")}
+{CAVEAT}{FEATURED}
 <h2>By city</h2><ul class="grid">{''.join(f'<li>{link(x)} ({len(cities[x])})</li>' for x in order)}</ul>"""
     rest = [x for x in order if not city_live(c, x)]
     if rest: body += "<h2>Cities without their own page yet</h2>"

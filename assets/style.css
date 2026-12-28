@@ -101,3 +101,15 @@ form.tool input,form.tool select{width:100%;padding:12px;border:1px solid #b9c6c
 .tool-cta{margin:16px 0}
 .tool-home{margin:12px 0 20px}
 #panel-quote table,#panel-license table{display:block;overflow-x:auto}
+
+/* Local CSLB snapshot and tool links on county and city pages */
+.snapshot{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:16px 0;background:var(--bg)}
+.snapshot h2{font-size:18px;margin:0 0 8px}
+.snapshot dl{display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:6px 14px;margin:0}
+.snapshot dt{color:var(--muted);font-size:14px;font-weight:600}
+.snapshot dd{margin:0}
+.snapshot .meta{margin:10px 0 0}
+.local-tools{border:1px solid #bfe1d3;border-left:4px solid var(--brand);border-radius:8px;padding:10px 14px;margin:16px 0;background:var(--brand2)}
+.local-tools p{margin:0 0 6px}
+.local-tools .guide-links{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding-left:18px}
+@media(max-width:560px){.snapshot dl{grid-template-columns:1fr;gap:2px}.snapshot dd{margin:0 0 6px}}
