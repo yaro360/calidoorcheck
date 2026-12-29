@@ -40,3 +40,4 @@
 | 2026-12-21 22:21 PST | `guide:garage-door-tune-up-cost` | Tune-up cost + $97 trap | `/garage-door-tune-up-cost/` | 149 |
 | 2026-12-22 22:29 PST | `guide:written-estimate-checklist` | Written estimate checklist | `/written-estimate-checklist/` | 150 |
 | 2026-12-26 14:13 PST | `guide:torsion-vs-extension-springs` | Torsion vs extension springs | `/torsion-vs-extension-springs/` | 152 |
+| 2026-12-28 22:25 PST | `guide:broken-garage-door-spring-what-to-do` | Broken spring: what to do right now | `/broken-garage-door-spring-what-to-do/` | 153 |
