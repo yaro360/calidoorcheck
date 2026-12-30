@@ -41,3 +41,4 @@
 | 2026-12-22 22:29 PST | `guide:written-estimate-checklist` | Written estimate checklist | `/written-estimate-checklist/` | 150 |
 | 2026-12-26 14:13 PST | `guide:torsion-vs-extension-springs` | Torsion vs extension springs | `/torsion-vs-extension-springs/` | 152 |
 | 2026-12-28 22:25 PST | `guide:broken-garage-door-spring-what-to-do` | Broken spring: what to do right now | `/broken-garage-door-spring-what-to-do/` | 153 |
+| 2026-12-29 22:28 PST | `guide:garage-door-off-track-what-to-do` | Door off track: what to do | `/garage-door-off-track-what-to-do/` | 154 |
