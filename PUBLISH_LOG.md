@@ -43,3 +43,4 @@
 | 2026-12-28 22:25 PST | `guide:broken-garage-door-spring-what-to-do` | Broken spring: what to do right now | `/broken-garage-door-spring-what-to-do/` | 153 |
 | 2026-12-29 22:28 PST | `guide:garage-door-off-track-what-to-do` | Door off track: what to do | `/garage-door-off-track-what-to-do/` | 154 |
 | 2026-12-30 22:29 PST | `guide:how-to-file-a-cslb-complaint` | How to file a CSLB complaint | `/how-to-file-a-cslb-complaint/` | 155 |
+| 2026-12-31 22:30 PST | `guide:liftmaster-vs-chamberlain-vs-genie` | LiftMaster vs Chamberlain vs Genie | `/liftmaster-vs-chamberlain-vs-genie/` | 156 |
