@@ -44,3 +44,4 @@
 | 2026-12-29 22:28 PST | `guide:garage-door-off-track-what-to-do` | Door off track: what to do | `/garage-door-off-track-what-to-do/` | 154 |
 | 2026-12-30 22:29 PST | `guide:how-to-file-a-cslb-complaint` | How to file a CSLB complaint | `/how-to-file-a-cslb-complaint/` | 155 |
 | 2026-12-31 22:30 PST | `guide:liftmaster-vs-chamberlain-vs-genie` | LiftMaster vs Chamberlain vs Genie | `/liftmaster-vs-chamberlain-vs-genie/` | 156 |
+| 2027-01-01 22:27 PST | `guide:garage-door-sensor-not-working` | Safety sensor troubleshooting | `/garage-door-sensor-not-working/` | 157 |
